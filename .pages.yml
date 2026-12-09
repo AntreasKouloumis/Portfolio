@@ -1,0 +1,84 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, company, start, draft]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string, required: true }
+      - { name: draft, label: Hide from site, type: boolean, default: false }
+      - { name: company, label: Company, type: string, required: true }
+      - { name: role, label: Your role, type: string, required: true }
+      - { name: start, label: Start (YYYY-MM), type: string, required: true }
+      - { name: end, label: End (YYYY-MM, leave empty if current), type: string }
+      - { name: clients, label: Shipped for, type: string, list: true }
+      - { name: stack, label: Tech stack, type: string, list: true, required: true }
+      - { name: youtube, label: YouTube trailer ID, type: string }
+      - { name: heroVideo, label: Banner and thumbnail loop (mp4 in /video), type: string }
+      - { name: gallery, label: Screenshots, type: image, list: true }
+      - name: highlights
+        label: Highlights
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Your role, type: string, required: true }
+          - { name: challenge, label: Challenge, type: text, required: true }
+          - { name: solution, label: Solution, type: text, required: true }
+          - { name: impact, label: Impact, type: text, required: true }
+      - { name: body, label: About, type: rich-text }
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: title, label: Title, type: string }
+      - { name: intro, label: Intro, type: text }
+      - { name: sentence, label: Banner sentence, type: string }
+      - name: credits
+        label: Shipped for logos
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Client, type: string }
+          - { name: logo, label: Logo file (white PNG in /logos), type: string }
+          - { name: height, label: Logo height in px, type: number }
+      - name: employers
+        label: Studio logos
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Studio (matches a project's company), type: string }
+          - { name: logo, label: Logo file (white PNG in /logos), type: string }
+          - { name: height, label: Logo height in px, type: number }
+      - name: stats
+        label: Stats ribbon
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number, type: number }
+          - { name: suffix, label: After the number (e.g. +), type: string }
+          - { name: from, label: Count from (default 0), type: number }
+          - { name: label, label: Label, type: string }
+      - { name: showreel, label: Showreel YouTube ID, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: whatsapp, label: WhatsApp link, type: string }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: url, label: URL, type: string }

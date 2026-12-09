@@ -1,0 +1,34 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  names?: string[];
+  by?: string;
+}
+const { names, by } = Astro.props;
+const logos = names ? site.credits.filter((c) => names.includes(c.name)) : site.credits;
+const studio = by ? site.employers.find((e) => e.name === by) : undefined;
+---
+
+{(logos.length > 0 || by) && (
+  <div class="shipped">
+    {logos.length > 0 && (
+      <>
+        <p class="shipped-label">Shipped for</p>
+        <ul class="logo-strip">
+          {logos.map((c) => (
+            <li title={c.name}>
+              <img src={c.logo} alt={c.name} style={`height: ${c.height}px`} />
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {by && (
+      <p class="shipped-by">
+        <span class="shipped-label">By</span>
+        {studio ? <img src={studio.logo} alt={by} title={by} style={`height: ${studio.height}px`} /> : <span>{by}</span>}
+      </p>
+    )}
+  </div>
+)}

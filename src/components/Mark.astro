@@ -1,0 +1,8 @@
+---
+// Site mark: the AK logo, linking home
+import { markPaths, markViewBox } from '../data/mark';
+---
+
+<a class="site-mark" href="/" aria-label="Antreas Kouloumis, home">
+  <svg viewBox={markViewBox} fill="currentColor" aria-hidden="true">{markPaths.map((d) => <path d={d} />)}</svg>
+</a>

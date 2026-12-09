@@ -1,0 +1,27 @@
+---
+// Shown while the site is not unveiled (see src/data/flags.ts and worker/index.ts)
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import ComingSoon from '../components/ComingSoon.astro';
+import site from '../data/site.json';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>{site.name}</title>
+    <meta name="description" content={`${site.name}. Site coming soon.`} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <ComingSoon />
+  </body>
+</html>

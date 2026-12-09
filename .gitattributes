@@ -1,0 +1,2 @@
+# Each branch keeps its own value: false on main, true on develop
+src/data/flags.ts merge=ours

@@ -1,0 +1,155 @@
+---
+// The locked page while the site is not unveiled (see src/data/flags.ts and worker/index.ts)
+import { markPaths, markViewBox } from '../data/mark';
+import site from '../data/site.json';
+
+const year = new Date().getFullYear();
+---
+
+<div class="soon">
+  <div class="soon-main">
+    <svg class="soon-mark" viewBox={markViewBox} fill="currentColor" aria-hidden="true">{markPaths.map((d) => <path d={d} />)}</svg>
+    <h1 class="soon-name">{site.name}</h1>
+    <p class="soon-tagline">Senior Unity XR developer. Site coming soon.</p>
+    <a class="soon-contact" href={`mailto:${site.email}`}>{site.email}</a>
+    <form class="soon-form" method="post" action="/unlock">
+      <label class="soon-label" for="soon-code">Have an access code?</label>
+      <div class="soon-row">
+        <input id="soon-code" class="soon-input" name="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required />
+        <button class="soon-button" type="submit">Unlock</button>
+      </div>
+      <input type="hidden" name="next" value="/" />
+      <p class="soon-error" role="alert" hidden>That code did not work.</p>
+    </form>
+  </div>
+  <p class="soon-foot">© {year} {site.name}</p>
+</div>
+
+<style>
+  .soon {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 24px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .soon-main {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .soon-mark {
+    width: auto;
+    height: clamp(96px, 14vw, 160px);
+  }
+
+  .soon-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .soon-tagline {
+    margin: 0;
+    text-wrap: balance;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1vw + 0.9rem, 1.5rem);
+    color: var(--color-muted);
+  }
+
+  .soon-contact {
+    font-size: 0.9375rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .soon-contact:hover {
+    text-decoration: underline;
+  }
+
+  .soon-contact:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .soon-form {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .soon-label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .soon-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .soon-input {
+    width: 9rem;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-muted);
+    border-radius: 999px;
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font: 1rem var(--font-mono);
+    letter-spacing: 0.3em;
+    text-align: center;
+  }
+
+  .soon-button {
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font: 600 0.9375rem var(--font-display);
+    cursor: pointer;
+  }
+
+  .soon-button:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .soon-input:focus-visible,
+  .soon-button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .soon-error {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-error);
+  }
+
+  .soon-foot {
+    position: fixed;
+    bottom: 16px;
+    margin: 0;
+    font: 0.8125rem var(--font-mono);
+    color: var(--color-muted);
+  }
+</style>
+
+<script>
+  // Keep the page the visitor came for, and say so when a code was wrong
+  const params = new URLSearchParams(location.search);
+  const next = params.get('next');
+  const field = document.querySelector<HTMLInputElement>('.soon-form [name="next"]');
+  if (field && next?.startsWith('/') && !next.startsWith('//')) field.value = next;
+  if (params.has('e')) document.querySelector<HTMLElement>('.soon-error')?.removeAttribute('hidden');
+</script>

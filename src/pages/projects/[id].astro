@@ -1,0 +1,151 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Code } from 'astro:components';
+import { snippets } from '../../data/snippets';
+import Base from '../../layouts/Base.astro';
+import { period, duration, byListOrder, projectHref, projectStill } from '../../lib/format';
+import Shipped from '../../components/Shipped.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft && !data.href);
+  return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(byListOrder);
+const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
+const code = snippets[project.id] ?? [];
+const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
+---
+
+<Base title={d.title} description={d.tagline}>
+  <header class="hero hero--project">
+    {d.heroVideo && (
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster={poster} aria-hidden="true">
+        <source src={d.heroVideo} type="video/mp4" />
+      </video>
+    )}
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <a class="back" href={`/#${project.id}`}>Back to all work</a>
+      <h1 class="display-name">{d.title}</h1>
+      <div class="hero-foot">
+        <p class="lead">{d.tagline}</p>
+        {d.youtube && (
+          <div class="actions">
+            <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${d.youtube}`} data-reel={d.youtube}>Watch the trailer</a>
+          </div>
+        )}
+      </div>
+      <Shipped names={d.clients} by={d.company} />
+    </div>
+  </header>
+
+  <section class="facts" aria-labelledby="overview-head">
+    <div class="container overview-grid">
+      <h2 id="overview-head">Overview</h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <div class="container">
+      <dl class="sheet sheet--facts">
+        <div class="sheet-row"><dt>Role</dt><dd>{d.role}</dd></div>
+        <div class="sheet-row"><dt>Period</dt><dd class="num">{period(d.start, d.end)}<span class="period-length">{duration(d.start, d.end)}</span></dd></div>
+        <div class="sheet-row">
+          <dt>Stack</dt>
+          <dd><ul class="stack-list">{d.stack.map((t) => <li>{t}</li>)}</ul></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {d.gallery.length > 0 && (
+    <section class="gallery-section" aria-labelledby="gallery-head">
+      <div class="container">
+        <h2 id="gallery-head">Into the world</h2>
+        <div class="gallery">
+          {d.gallery.slice(0, 5).map((src, i) => (
+            <figure class={i === 0 ? 'gallery-lead' : undefined}>
+              <a href={src} data-zoom aria-label={`Open ${d.title}, view ${i + 1}, larger`}>
+                <img src={src} alt={`${d.title}, view ${i + 1}`} loading="lazy" width="1024" height="1024" />
+                {i === 4 && d.gallery.length > 5 && <span class="gallery-more" aria-hidden="true">+{d.gallery.length - 5}</span>}
+              </a>
+            </figure>
+          ))}
+          {d.gallery.slice(5).map((src, i) => (
+            <a href={src} data-zoom hidden aria-label={`Open ${d.title}, view ${i + 6}, larger`}></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {code.length > 0 && (
+    <section aria-labelledby="code-head">
+      <div class="container">
+        <h2 id="code-head" class="section-head">Code</h2>
+        <div class="excerpts">
+          {code.map((c) => (
+            <article class="excerpt">
+              <div class="excerpt-text">
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+              <Code code={c.code} lang="csharp" theme="github-dark-default" class="code" />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="study" aria-labelledby="study-head">
+    <div class="container">
+      <h2 id="study-head">Case study</h2>
+      <div class="study-switch" data-switch>
+        <div class="study-tabs" role="tablist" aria-label="Case study highlights">
+          {d.highlights.map((h, i) => (
+            <button type="button" class="study-tab" role="tab" id={`study-tab-${i}`} aria-controls={`study-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
+              <span class="study-tab-name">{h.name}</span>
+              <span class="highlight-role">{h.role}</span>
+            </button>
+          ))}
+        </div>
+        <div class="study-panels">
+          {d.highlights.map((h, i) => (
+            <div class="study-panel" role="tabpanel" id={`study-panel-${i}`} aria-labelledby={`study-tab-${i}`}>
+              <dl class="csi">
+                <div><dt>Challenge</dt><dd>{h.challenge}</dd></div>
+                <div><dt>Solution</dt><dd>{h.solution}</dd></div>
+                <div class="impact"><dt>Impact</dt><dd>{h.impact}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" aria-label="Next project">
+    <div class="container" data-preview>
+      <a class="next-link" href={projectHref(next)}>
+        <span class="next-text">
+          <span class="next-label">Next project</span>
+          <span class="next-title">{next.data.title}</span>
+          <span class="next-tagline">{next.data.tagline}</span>
+        </span>
+        {projectStill(next) && (
+          <span class="next-still">
+            <img src={projectStill(next)} alt="" loading="lazy" width="1280" height="720" />
+            {next.data.heroVideo && (
+              <video muted loop playsinline preload="none" poster={projectStill(next)} aria-hidden="true" tabindex="-1">
+                <source src={next.data.heroVideo} type="video/mp4" />
+              </video>
+            )}
+          </span>
+        )}
+      </a>
+    </div>
+  </section>
+</Base>

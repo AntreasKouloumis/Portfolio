@@ -1,0 +1,120 @@
+{
+  "name": "Antreas Kouloumis",
+  "title": "Senior Unity XR Developer",
+  "intro": "Antreas Kouloumis, senior Unity and C# XR developer in Amsterdam. Colocated multiplayer VR, full-body tracked arena games and live VR commentator avatars for ESPN, Disney+ and TNT broadcasts.",
+  "credits": [
+    {
+      "name": "ESPN",
+      "logo": "/logos/espn.png",
+      "height": 16
+    },
+    {
+      "name": "Disney+",
+      "logo": "/logos/disney-plus.png",
+      "height": 30
+    },
+    {
+      "name": "TNT Sports",
+      "logo": "/logos/tnt-sports.png",
+      "height": 24
+    },
+    {
+      "name": "HAN UAS",
+      "logo": "/logos/han.png",
+      "height": 20
+    },
+    {
+      "name": "theNXTfit",
+      "logo": "/logos/thenxtfit.png",
+      "height": 26
+    },
+    {
+      "name": "Enercon",
+      "logo": "/logos/enercon.png",
+      "height": 17
+    },
+    {
+      "name": "Stork",
+      "logo": "/logos/stork.png",
+      "height": 15
+    },
+    {
+      "name": "Gasunie",
+      "logo": "/logos/gasunie.png",
+      "height": 22
+    }
+  ],
+  "showreel": "AKbDOowzWIc",
+  "location": "Amsterdam, Netherlands",
+  "workAuth": "EU citizen, no visa sponsorship needed",
+  "stack": ["Unity 6", "C#", "Meta Quest", "OpenXR", "Mixed reality", "Multiplayer networking", "Photon PUN", "LiteNetLib", "Full-body tracking", "Captury", "ARCore", "Unreal Engine 5", "MetaHuman"],
+  "email": "contact@antreaskouloumis.com",
+  "phone": "+31614201421",
+  "whatsapp": "https://wa.me/31614201421",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/antreaskouloumis/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://www.github.com/AntreasKouloumis"
+    },
+    {
+      "label": "CV",
+      "url": "/cv.pdf"
+    }
+  ],
+  "heroVideo": {
+    "mp4": "/hero.mp4",
+    "webm": "/hero.webm",
+    "poster": "/hero-poster.jpg"
+  },
+  "contactSubject": "Senior Unity / XR developer role",
+  "contactBody": "Hi Antreas,\n\nI found your portfolio and would like to talk about a senior Unity / XR developer role.\n\nCompany:\nRole:\nLocation / remote:\n\nKind regards,\n",
+  "whatsappText": "Hi Antreas, I found your portfolio and would like to talk about a senior Unity / XR developer role.",
+  "sentence": "Senior Unity XR developer building multiplayer VR, full-body tracking and live broadcast.",
+  "pinnedLast": ["conversational-character", "unity-toolkit"],
+  "employers": [
+    {
+      "name": "PWXR",
+      "logo": "/logos/pwxr.png",
+      "height": 40
+    },
+    {
+      "name": "Beyond Sports",
+      "logo": "/logos/beyond-sports.png",
+      "height": 52
+    },
+    {
+      "name": "STARK BlendEd",
+      "logo": "/logos/stark.png",
+      "height": 38
+    },
+    {
+      "name": "Personal project",
+      "logo": "/logos/ak.svg",
+      "height": 40
+    }
+  ],
+  "stats": [
+    {
+      "value": 145,
+      "suffix": "+",
+      "label": "countries the Beyond Sports broadcasts aired in"
+    },
+    {
+      "value": 5,
+      "label": "full-body tracked events a week at theNXTfit, up to 30 players each"
+    },
+    {
+      "value": 11,
+      "label": "developers, artists and interns mentored"
+    },
+    {
+      "value": 0,
+      "from": 2,
+      "label": "controllers. Your body is the input."
+    }
+  ]
+}

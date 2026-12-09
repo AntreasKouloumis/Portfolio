@@ -1,0 +1,235 @@
+---
+import Mark from '../components/Mark.astro';
+import { unveiled } from '../data/flags';
+import { mailto, whatsapp } from '../lib/contact';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = site.intro, image } = Astro.props;
+const pageTitle = !unveiled ? site.name : title ? `${title} | ${site.name}` : `${site.name} | ${site.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const metaDescription = unveiled ? description : `${site.name}. Site coming soon.`;
+const ogImage = new URL(image ?? '/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {!unveiled && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    {unveiled && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={unveiled ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <>
+        <Mark />
+        <main>
+          <slot />
+        </main>
+
+        <footer class="site-footer" id="contact">
+          <div class="container">
+            <p class="footer-label">Contact</p>
+            <p class="footer-lead">Open to senior Unity and XR developer roles.</p>
+            <ul class="footer-links">
+              <li><a href={mailto}>{site.email}</a></li>
+              <li><a href={`tel:${site.phone}`}>+31 6 14201421</a></li>
+              <li><a href={whatsapp}>WhatsApp</a></li>
+              {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+            </ul>
+            <p class="footer-place">{site.name}, {site.location}. {site.workAuth}.</p>
+          </div>
+        </footer>
+      </>
+
+    <dialog class="reel-dialog" aria-label="Video">
+      <button type="button" class="reel-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="reel-frame"></div>
+      <button type="button" class="reel-nav reel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="reel-nav reel-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="reel-count num" aria-live="polite"></p>
+    </dialog>
+
+    <script>
+      // Showreel and trailers play in a popup instead of opening YouTube
+      const dialog = document.querySelector<HTMLDialogElement>('.reel-dialog');
+      const frame = dialog?.querySelector<HTMLElement>('.reel-frame');
+      document.querySelectorAll<HTMLAnchorElement>('[data-reel]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (!dialog || !frame || typeof dialog.showModal !== 'function') return;
+          e.preventDefault();
+          frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${link.dataset.reel}?autoplay=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+          dialog.showModal();
+        });
+      });
+      dialog?.querySelector('.reel-close')?.addEventListener('click', () => dialog.close());
+      dialog?.addEventListener('click', (e) => { if (!(e.target as Element).closest('img, iframe, .reel-nav')) dialog.close(); });
+      dialog?.addEventListener('close', () => { if (frame) frame.innerHTML = ''; dialog.classList.remove('is-image', 'is-carousel'); });
+
+      // Gallery: open an image in the popup and page through the rest
+      const count = dialog?.querySelector<HTMLElement>('.reel-count');
+      let slides: HTMLAnchorElement[] = [];
+      let current = 0;
+      const show = (i: number) => {
+        if (!frame || !slides.length) return;
+        current = (i + slides.length) % slides.length;
+        const link = slides[current];
+        const img = document.createElement('img');
+        img.src = link.href;
+        img.alt = link.querySelector('img')?.alt ?? '';
+        frame.replaceChildren(img);
+        if (count) count.textContent = `${current + 1} / ${slides.length}`;
+        [current - 1, current + 1].forEach((n) => { new Image().src = slides[(n + slides.length) % slides.length].href; });
+      };
+      document.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (!dialog || !frame || typeof dialog.showModal !== 'function') return;
+          e.preventDefault();
+          const group = link.closest('.gallery');
+          slides = group ? [...group.querySelectorAll<HTMLAnchorElement>('[data-zoom]')] : [link];
+          dialog.classList.add('is-image');
+          dialog.classList.toggle('is-carousel', slides.length > 1);
+          show(slides.indexOf(link));
+          dialog.showModal();
+        });
+      });
+      dialog?.querySelector('.reel-prev')?.addEventListener('click', () => show(current - 1));
+      dialog?.querySelector('.reel-next')?.addEventListener('click', () => show(current + 1));
+      dialog?.addEventListener('keydown', (e) => {
+        if (!dialog.classList.contains('is-carousel')) return;
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+      let touchX = 0;
+      dialog?.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+      dialog?.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (dialog.classList.contains('is-carousel') && Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      });
+
+      // Case study tabs
+      document.querySelectorAll<HTMLElement>('[data-switch]').forEach((box) => {
+        const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+        const panels = [...box.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+        const select = (i: number, focus = false) => {
+          tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+          panels.forEach((p, n) => { p.hidden = n !== i; });
+          if (focus) tabs[i].focus();
+        };
+        box.classList.add('is-enhanced');
+        select(0);
+        tabs.forEach((t, i) => {
+          t.addEventListener('click', () => select(i));
+          t.addEventListener('keydown', (e) => {
+            const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+            if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
+          });
+        });
+      });
+
+      // Play the preview video on hover
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canHover = window.matchMedia('(hover: hover)').matches && !reducedMotion;
+      document.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
+        const video = row.querySelector<HTMLVideoElement>('video');
+        if (!video || !canHover) return;
+        const play = () => { video.currentTime = 0; video.play().catch(() => {}); row.classList.add('is-playing'); };
+        const stop = () => { video.pause(); row.classList.remove('is-playing'); };
+        row.addEventListener('mouseenter', play);
+        row.addEventListener('mouseleave', stop);
+        row.addEventListener('focusin', play);
+        row.addEventListener('focusout', stop);
+      });
+
+      // No hover on touch screens: the preview nearest the middle of the screen plays instead
+      const rows = [...document.querySelectorAll<HTMLElement>('[data-preview]')].filter((row) => row.querySelector('video'));
+      if (rows.length && !canHover && !reducedMotion) {
+        let playing: HTMLElement | null = null;
+        let queued = false;
+        const pick = () => {
+          queued = false;
+          const middle = window.innerHeight / 2;
+          let best: HTMLElement | null = null;
+          let bestDistance = Infinity;
+          rows.forEach((row) => {
+            const box = (row.querySelector('.index-still') ?? row).getBoundingClientRect();
+            if (box.bottom < 0 || box.top > window.innerHeight) return;
+            const distance = Math.abs(box.top + box.height / 2 - middle);
+            if (distance < bestDistance) { bestDistance = distance; best = row; }
+          });
+          if (best === playing) return;
+          if (playing) {
+            playing.querySelector('video')?.pause();
+            playing.classList.remove('is-playing');
+          }
+          playing = best;
+          if (playing) {
+            const video = playing.querySelector<HTMLVideoElement>('video')!;
+            video.currentTime = 0;
+            video.play().catch(() => {});
+            playing.classList.add('is-playing');
+          }
+        };
+        const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        schedule();
+      }
+
+      // Count the stats up when they scroll into view
+      const counters = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+      if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const run = (el: HTMLElement) => {
+          const from = Number(el.dataset.from);
+          const to = Number(el.dataset.count);
+          const start = performance.now();
+          const duration = 1400;
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = String(Math.round(from + (to - from) * eased));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const seen = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            seen.unobserve(entry.target);
+            run(entry.target as HTMLElement);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach((el) => {
+          el.textContent = el.dataset.from ?? '0';
+          seen.observe(el);
+        });
+      }
+
+      // Respect reduced motion
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => v.pause());
+      }
+    </script>
+  </body>
+</html>

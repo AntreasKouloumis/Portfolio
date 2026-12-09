@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import Shipped from '../components/Shipped.astro';
+import { period, duration, byListOrder, projectHref, projectStill } from '../lib/format';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(byListOrder);
+const poster = (video?: string) => video?.replace(/\.mp4$/, '.jpg');
+const employer = (name: string) => site.employers.find((e) => e.name === name);
+---
+
+<Base>
+  <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster={site.heroVideo.poster} aria-label="Showreel: commentator avatars, NHL and NFL broadcasts, full-body arenas, VR training">
+      <source src={site.heroVideo.webm} type="video/webm" />
+      <source src={site.heroVideo.mp4} type="video/mp4" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <h1 class="display-name">{site.name}</h1>
+      <div class="hero-foot">
+        <p class="lead">{site.sentence}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${site.showreel}`} data-reel={site.showreel}>Watch the showreel</a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+      </div>
+      <Shipped />
+    </div>
+  </header>
+
+  <section class="stats" aria-label="In numbers">
+    <div class="container">
+      <ul class="stats-list">
+        {site.stats.map((st) => (
+          <li>
+            <span class="stat-value num">
+              <span data-count={st.value} data-from={st.from ?? 0}>{st.value}</span>{st.suffix}
+            </span>
+            <span class="stat-label">{st.label}</span>
+          </li>
+        ))}
+      </ul>
+      <ul class="stack-list home-stack" aria-label="Tech I work with">
+        {site.stack.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-head">
+    <div class="container">
+      <h2 id="work-head">Projects built and shipped, over six years</h2>
+      <ol class="index">
+        {projects.map((p) => (
+          <li class="index-row" id={p.id} data-preview>
+            <a class="index-link" href={projectHref(p)}>
+              <span class="index-still">
+                {projectStill(p) && <img src={projectStill(p)} alt="" loading="lazy" width="1280" height="720" />}
+                {p.data.heroVideo && (
+                  <>
+                    <video muted loop playsinline preload="none" poster={poster(p.data.heroVideo)} aria-hidden="true" tabindex="-1">
+                      <source src={p.data.heroVideo} type="video/mp4" />
+                    </video>
+                  </>
+                )}
+              </span>
+              <h3 class="index-title">{p.data.title}</h3>
+              <span class="index-meta">
+                {(() => {
+                  const e = employer(p.data.company);
+                  return e ? <img class="index-company-logo" src={e.logo} alt={p.data.company} style={`height: ${e.height}px`} /> : <span class="index-company">{p.data.company}</span>;
+                })()}
+                <span class="num">{period(p.data.start, p.data.end)}</span>
+                <span class="index-duration">{duration(p.data.start, p.data.end)}</span>
+              </span>
+              <span class="index-tagline">{p.data.tagline}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+</Base>

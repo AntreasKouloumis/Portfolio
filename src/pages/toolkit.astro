@@ -1,0 +1,143 @@
+---
+import { Code } from 'astro:components';
+import Base from '../layouts/Base.astro';
+
+const modules = [
+  ['Animations', 'Move, rotate, scale, fade and colour handlers driven by AnimationData, with intro, outro and looping paths.'],
+  ['Collections', 'Object pooling cache, catalog and index collections as ScriptableObjects, with custom inspectors.'],
+  ['3D layout', 'Horizontal and vertical layout groups for objects in world space, driven by LayoutData.'],
+  ['Data', 'One DataProvider, so each project plugs in its own loading (Addressables, Resources) once at startup.'],
+  ['Editor', '[Button] and [ReadOnly] attributes, folder colour coding, script templates and a live-edit switch for the package itself.'],
+  ['Extensions', 'General extension and utility libraries shared across projects.'],
+];
+
+const dataProvider = `public interface IDataProvider {
+    Task InitialiseTask { get; }
+    T Get<T>() where T : ScriptableObject;
+    T Get<T>(string id) where T : ScriptableObject;
+}
+
+public static class DataProvider {
+    private static IDataProvider _current;
+
+    public static Task InitialiseTask => _current?.InitialiseTask ?? Task.CompletedTask;
+
+    public static void Register(IDataProvider provider) => _current = provider;
+
+    public static T Get<T>(string id) where T : ScriptableObject {
+        if (_current != null) return _current.Get<T>(id);
+        Debug.LogError($"DataProvider.Get: No IDataProvider registered (requested '{id}').");
+        return null;
+    }
+}`;
+
+const pool = `public T Fetch(int id) {
+    if (_cached.Count == 0) Expand(_growCount);
+    if (_cached.Count == 0) return null; // hit maxCount
+
+    int cachedKey = 0;
+    foreach (int key in _cached.Keys) { cachedKey = key; break; }
+
+    _cached.Remove(cachedKey, out T item);
+    _active.Add(id, item);
+
+    item.gameObject.SetActive(true);
+    item.transform.SetParent(_container.parent, false);
+    item.transform.localPosition = Vector3.zero;
+    item.OnFetch();
+
+    return item;
+}
+
+public void Stash(int id) {
+    if (!_active.Remove(id, out T item)) return;
+
+    item.OnStash();
+    item.gameObject.SetActive(false);
+    item.transform.SetParent(_container, false);
+
+    _cached.Add(_nextCachedId++, item);
+}`;
+
+const liveEdit = `// Is the manifest pointing at a local clone or a released tag?
+public static bool IsLive => ReadDependency()?.StartsWith("file:", StringComparison.Ordinal) == true;
+
+public static string StatusLabel => IsLive ? "UTK: LIVE" : $"UTK: {ReleasedVersion ?? "not installed"}";
+
+#if UNITY_6000_3_OR_NEWER
+[MainToolbarElement("AntreasKouloumis/UTK", defaultDockPosition = MainToolbarDockPosition.Middle)]
+public static MainToolbarElement ToolbarButton() { /* toggles between the two */ }
+#endif`;
+---
+
+<Base title="Unity Toolkit" description="AntreasKouloumis UTK: the reusable Unity package behind my own projects. Animation handlers, pooling, 3D layout groups, a data provider and editor tooling.">
+  <header class="hero hero--project">
+    <img class="hero-video" src="/images/toolkit-banner.webp" alt="" width="1920" height="900" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <a class="back" href="/">Back to all work</a>
+      <h1 class="display-name">Unity Toolkit</h1>
+      <p class="lead">The reusable Unity package behind my own projects, installed as a git UPM package.</p>
+    </div>
+  </header>
+
+  <section class="facts" aria-labelledby="overview-head">
+    <div class="container overview-grid">
+      <h2 id="overview-head">Overview</h2>
+      <div class="prose">
+        <p>AntreasKouloumis UTK collects the code I kept rewriting between projects: animation handlers, pooling, world-space layout and editor tooling. It drops into any project as a git package, and from there I manage it in one place: every project pins a tagged release and updates when I choose.</p>
+        <p>The full source is public on <a href="https://github.com/AntreasKouloumis/AntreasKouloumisUTK">GitHub</a>. This page shows the structure and a few excerpts.</p>
+      </div>
+    </div>
+    <div class="container">
+      <dl class="sheet">
+        <div class="sheet-row"><dt>Package</dt><dd class="num">com.antreaskouloumis.utk, v1.0.1</dd></div>
+        <div class="sheet-row"><dt>Unity</dt><dd>Unity 6</dd></div>
+        <div class="sheet-row">
+          <dt>Stack</dt>
+          <dd><ul class="stack-list"><li>C#</li><li>Unity Package Manager</li><li>UniTask</li><li>uGUI</li><li>Editor scripting</li></ul></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="inside-head">
+    <div class="container">
+      <h2 id="inside-head" class="section-head">What is inside</h2>
+      <dl class="sheet">
+        {modules.map(([name, text]) => (
+          <div class="sheet-row"><dt>{name}</dt><dd>{text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="code-head">
+    <div class="container">
+      <h2 id="code-head" class="section-head">Code</h2>
+      <div class="excerpts">
+        <article class="excerpt">
+          <div class="excerpt-text">
+            <h3>One data provider</h3>
+            <p>Toolkit components never load data themselves. Each project registers one provider at startup, so the package works the same with Addressables, Resources or a test double.</p>
+          </div>
+          <Code code={dataProvider} lang="csharp" theme="github-dark-default" class="code" />
+        </article>
+        <article class="excerpt">
+          <div class="excerpt-text">
+            <h3>Object pooling</h3>
+            <p>A generic pool for any component that implements ICacheable. It pre-warms a set number of objects, grows on demand up to a cap, and tells each object when it is fetched or stashed so it can reset itself. Pools can live on a ScriptableObject, so their contents show up in the inspector.</p>
+          </div>
+          <Code code={pool} lang="csharp" theme="github-dark-default" class="code" />
+        </article>
+        <article class="excerpt">
+          <div class="excerpt-text">
+            <h3>Live editing</h3>
+            <p>A toolbar button next to Play switches a project between the released package and a local clone, so I can fix the toolkit from inside the game that needs the fix, then tag a release.</p>
+          </div>
+          <Code code={liveEdit} lang="csharp" theme="github-dark-default" class="code" />
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
