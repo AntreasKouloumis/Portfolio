@@ -16,6 +16,11 @@ const projects = defineCollection({
     start: z.string(), // e.g. "2025-01"
     end: z.string().optional(), // leave out for a current role
     clients: z.array(z.string()).default([]),
+    reference: z.object({
+      name: z.string(),
+      title: z.string(), // their role, shown after the name
+      linkedin: z.string().url().optional(),
+    }).optional(), // someone who supervised this work; contact details only on request
     stack: z.array(z.string()),
     youtube: z.string().optional(), // YouTube video ID only
     heroVideo: z.string().optional(), // muted loop in /public/video, used as the banner and hover preview

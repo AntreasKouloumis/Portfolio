@@ -370,6 +370,10 @@ section {
 }
 
 /* Project pages */
+.ref-ask {
+  display: block;
+  margin-top: var(--space-xs);
+}
 .overview-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

@@ -4,6 +4,7 @@ import { Code } from 'astro:components';
 import { snippets } from '../../data/snippets';
 import Base from '../../layouts/Base.astro';
 import { period, duration, byListOrder, projectHref, projectStill } from '../../lib/format';
+import { references } from '../../lib/contact';
 import Shipped from '../../components/Shipped.astro';
 
 export async function getStaticPaths() {
@@ -52,6 +53,15 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
       <dl class="sheet sheet--facts">
         <div class="sheet-row"><dt>Role</dt><dd>{d.role}</dd></div>
         <div class="sheet-row"><dt>Period</dt><dd class="num">{period(d.start, d.end)}<span class="period-length">{duration(d.start, d.end)}</span></dd></div>
+        {d.reference && (
+          <div class="sheet-row">
+            <dt>Reference</dt>
+            <dd>
+              {d.reference.linkedin ? <a href={d.reference.linkedin}>{d.reference.name}</a> : d.reference.name}, {d.reference.title}
+              <a class="ref-ask" href={references}>Ask me for references</a>
+            </dd>
+          </div>
+        )}
         <div class="sheet-row">
           <dt>Stack</dt>
           <dd><ul class="stack-list">{d.stack.map((t) => <li>{t}</li>)}</ul></dd>

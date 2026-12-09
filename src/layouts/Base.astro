@@ -1,7 +1,7 @@
 ---
 import Mark from '../components/Mark.astro';
 import { unveiled } from '../data/flags';
-import { mailto, whatsapp } from '../lib/contact';
+import { mailto, whatsapp, references } from '../lib/contact';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
@@ -57,6 +57,7 @@ const ogImage = new URL(image ?? '/og.png', Astro.site);
               <li><a href={`tel:${site.phone}`}>+31 6 14201421</a></li>
               <li><a href={whatsapp}>WhatsApp</a></li>
               {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+              <li><a href={references}>References</a></li>
             </ul>
             <p class="footer-place">{site.name}, {site.location}. {site.workAuth}.</p>
           </div>
