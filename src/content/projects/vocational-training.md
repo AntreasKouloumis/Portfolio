@@ -5,6 +5,9 @@ company: STARK BlendEd
 role: Software Engineer / Unity Developer
 start: "2020-07"
 end: "2023-12"
+reference:
+  name: Daniel Sturing
+  title: VR Researcher at ROC van Amsterdam, my supervisor at STARK
 clients:
   - Enercon
   - Stork

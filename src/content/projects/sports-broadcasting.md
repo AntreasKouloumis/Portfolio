@@ -5,6 +5,9 @@ company: Beyond Sports
 role: Unity Developer
 start: "2024-01"
 end: "2024-12"
+reference:
+  name: Giuseppe Anfuso
+  title: Unity Team Lead at Beyond Sports
 clients:
   - ESPN
   - Disney+
