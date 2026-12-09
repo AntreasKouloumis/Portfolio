@@ -42,9 +42,17 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
           </li>
         ))}
       </ul>
-      <ul class="stack-list home-stack" aria-label="Tech I work with">
-        {site.stack.map((t) => <li>{t}</li>)}
-      </ul>
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: site.name,
+        jobTitle: site.title,
+        url: 'https://www.antreaskouloumis.com',
+        email: site.email,
+        address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
+        knowsAbout: site.stack,
+        sameAs: site.links.filter((l) => l.url.startsWith('http')).map((l) => l.url),
+      })} />
     </div>
   </section>
 

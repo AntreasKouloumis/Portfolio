@@ -233,9 +233,6 @@ section {
   gap: var(--gap-columns);
   border-block: var(--rule-hair) solid var(--color-rule);
 }
-.home-stack {
-  margin: var(--space-lg) 0 0;
-}
 .stats-list li {
   display: grid;
   gap: var(--space-xs);
