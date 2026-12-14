@@ -28,6 +28,9 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
         <source src={d.heroVideo} type="video/mp4" />
       </video>
     )}
+    {!d.heroVideo && d.still && (
+      <img class="hero-video" src={d.still} alt="" width="1920" height="900" />
+    )}
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-inner">
       <a class="back" href={`/#${project.id}`}>Back to all work</a>
