@@ -103,4 +103,88 @@ while (!operation.isDone)
 }`,
     },
   ],
+  'unity-toolkit': [
+    {
+      title: 'One data provider',
+      text: 'Toolkit components never load data themselves. Each project registers one provider at startup, so the package works the same with Addressables, Resources or a test double.',
+      code: `public interface IDataProvider {
+    Task InitialiseTask { get; }
+    T Get<T>() where T : ScriptableObject;
+    T Get<T>(string id) where T : ScriptableObject;
+}
+
+public static class DataProvider {
+    private static IDataProvider _current;
+
+    public static Task InitialiseTask => _current?.InitialiseTask ?? Task.CompletedTask;
+
+    public static void Register(IDataProvider provider) => _current = provider;
+
+    public static T Get<T>(string id) where T : ScriptableObject {
+        if (_current != null) return _current.Get<T>(id);
+        Debug.LogError($"DataProvider.Get: No IDataProvider registered (requested '{id}').");
+        return null;
+    }
+}`,
+    },
+    {
+      title: 'Object pooling',
+      text: 'A generic pool for any component that implements ICacheable. It pre-warms a set number of objects, grows on demand up to a cap, and tells each object when it is fetched or stashed so it can reset itself. Pools can live on a ScriptableObject, so their contents show up in the inspector.',
+      code: `public T Fetch(int id) {
+    if (_cached.Count == 0) Expand(_growCount);
+    if (_cached.Count == 0) return null; // hit maxCount
+
+    int cachedKey = 0;
+    foreach (int key in _cached.Keys) { cachedKey = key; break; }
+
+    _cached.Remove(cachedKey, out T item);
+    _active.Add(id, item);
+
+    item.gameObject.SetActive(true);
+    item.transform.SetParent(_container.parent, false);
+    item.transform.localPosition = Vector3.zero;
+    item.OnFetch();
+
+    return item;
+}
+
+public void Stash(int id) {
+    if (!_active.Remove(id, out T item)) return;
+
+    item.OnStash();
+    item.gameObject.SetActive(false);
+    item.transform.SetParent(_container, false);
+
+    _cached.Add(_nextCachedId++, item);
+}`,
+    },
+    {
+      title: 'Live editing',
+      text: 'A toolbar button next to Play switches a project between the released package and a local clone, so I can fix the toolkit from inside the game that needs the fix, then tag a release.',
+      code: `// Is the manifest pointing at a local clone or a released tag?
+public static bool IsLive => ReadDependency()?.StartsWith("file:", StringComparison.Ordinal) == true;
+
+public static string StatusLabel => IsLive ? "DailyCarry: LIVE" : $"DailyCarry: {ReleasedVersion ?? "not installed"}";
+
+#if UNITY_6000_3_OR_NEWER
+[MainToolbarElement("OpusGrade/DailyCarry", defaultDockPosition = MainToolbarDockPosition.Middle)]
+public static MainToolbarElement ToolbarButton() { /* toggles between the two */ }
+#endif`,
+    },
+    {
+      title: 'Blueprint checks',
+      text: 'Before MasonMark trusts a blueprint, it checks the blueprint itself. A layering rule that names an assembly the blueprint never defines is a typo, and every drift check built on it would be wrong.',
+      code: `HashSet<string> assemblyNames = new();
+
+foreach (AssemblyRule rule in blueprint.Assemblies)
+    assemblyNames.Add(rule.Name);
+
+foreach (AssemblyRule rule in blueprint.Assemblies) {
+    foreach (string reference in rule.AllowedReferences) {
+        if (!assemblyNames.Contains(reference) && !reference.StartsWith("Unity"))
+            problems.Add($"assemblies.{rule.Id}: allowed reference '{reference}' is not an assembly in this blueprint.");
+    }
+}`,
+    },
+  ],
 };
