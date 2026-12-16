@@ -4,7 +4,7 @@ tagline: A shared toolkit and a house style keeper for Unity projects
 company: Personal project
 role: Author
 start: "2026-09"
-still: /images/toolkit-banner.webp
+still: /images/toolkit-thumb.webp
 thumb: /images/toolkit-thumb.webp
 stack:
   - Unity 6

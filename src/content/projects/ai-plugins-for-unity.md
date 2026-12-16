@@ -4,7 +4,7 @@ tagline: Seven AI tools for Unity that audit a game or remix it into a new genre
 company: Personal project
 role: Author
 start: "2026-12"
-still: /images/ai-plugins-banner.webp
+still: /images/ai-plugins-thumb.webp
 thumb: /images/ai-plugins-thumb.webp
 stack:
   - Unity 6
