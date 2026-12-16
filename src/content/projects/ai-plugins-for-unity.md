@@ -5,6 +5,7 @@ company: Personal project
 role: Author
 start: "2026-12"
 still: /images/ai-plugins-banner.webp
+thumb: /images/ai-plugins-thumb.webp
 stack:
   - Unity 6
   - C#
