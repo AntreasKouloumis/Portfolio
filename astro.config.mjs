@@ -6,5 +6,6 @@ export default defineConfig({
   // Old Google Sites URLs keep working
   redirects: {
     '/projects': '/',
+    '/toolkit': '/projects/unity-toolkit',
   },
 });
