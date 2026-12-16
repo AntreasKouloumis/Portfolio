@@ -30,8 +30,8 @@ export function projectHref(p: { id: string; data: { href?: string } }) {
 }
 
 /** Image shown for a project in lists */
-export function projectStill(p: { data: { heroVideo?: string; still?: string } }) {
-  return p.data.heroVideo?.replace(/\.mp4$/, '.jpg') ?? p.data.still;
+export function projectStill(p: { data: { heroVideo?: string; still?: string; thumb?: string } }) {
+  return p.data.thumb ?? p.data.heroVideo?.replace(/\.mp4$/, '.jpg') ?? p.data.still;
 }
 
 /** Length of a role, both end months counted: "1 year", "3 years 6 months", "3 months" */

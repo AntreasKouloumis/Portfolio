@@ -3,12 +3,21 @@ import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
 
 const modules = [
-  ['Animations', 'Move, rotate, scale, fade and colour handlers driven by AnimationData, with intro, outro and looping paths.'],
-  ['Collections', 'Object pooling cache, catalog and index collections as ScriptableObjects, with custom inspectors.'],
+  ['Collections', 'Catalog, index and cache collections as ScriptableObjects, with custom inspectors that show active and pooled objects live.'],
+  ['Animations', 'Move, rotate, scale, fade and colour handlers that lerp in code, timed by small AnimationData assets. No animation clips.'],
+  ['Echo', 'Opt-in logging tagged by class and grouped by namespace, with no tag to pass. Switched per class in a Unity-style console window or on the phone, with Raise for whatever I am testing right now.'],
+  ['Editor', 'Folder colour coding, [Button] and [ReadOnly] attributes, script templates and a live-edit switch for the package itself.'],
   ['3D layout', 'Horizontal and vertical layout groups for objects in world space, driven by LayoutData.'],
   ['Data', 'One DataProvider, so each project plugs in its own loading (Addressables, Resources) once at startup.'],
-  ['Editor', '[Button] and [ReadOnly] attributes, folder colour coding, script templates and a live-edit switch for the package itself.'],
   ['Extensions', 'General extension and utility libraries shared across projects.'],
+];
+
+const masonParts = [
+  ['Blueprint', 'One masonmark.json per house style: folder layout, assembly definitions and what may reference what, namespace rules, asset naming, banned code patterns, required packages and architecture notes.'],
+  ['Capture', 'An agent skill reads a project you trust, samples its scripts, assemblies and asset names, and writes the blueprint. It asks about anything that looks accidental before it becomes a rule.'],
+  ['Validate', 'The Unity package loads the blueprint, reports parse errors by line and position, and checks it for duplicate ids, unknown assembly references and invalid patterns.'],
+  ['Drift checks', 'Next: every place a project breaks its blueprint, per rule, file and severity, in an Editor window and in CI. No AI in the loop, so the same project always gives the same findings.'],
+  ['Sync', 'Writes AGENTS.md and a house style skill from the blueprint, so coding agents follow the same rules as the team.'],
 ];
 
 const dataProvider = `public interface IDataProvider {
@@ -62,22 +71,34 @@ public void Stash(int id) {
 const liveEdit = `// Is the manifest pointing at a local clone or a released tag?
 public static bool IsLive => ReadDependency()?.StartsWith("file:", StringComparison.Ordinal) == true;
 
-public static string StatusLabel => IsLive ? "UTK: LIVE" : $"UTK: {ReleasedVersion ?? "not installed"}";
+public static string StatusLabel => IsLive ? "DailyCarry: LIVE" : $"DailyCarry: {ReleasedVersion ?? "not installed"}";
 
 #if UNITY_6000_3_OR_NEWER
-[MainToolbarElement("AntreasKouloumis/UTK", defaultDockPosition = MainToolbarDockPosition.Middle)]
+[MainToolbarElement("OpusGrade/DailyCarry", defaultDockPosition = MainToolbarDockPosition.Middle)]
 public static MainToolbarElement ToolbarButton() { /* toggles between the two */ }
 #endif`;
+
+const blueprintCheck = `HashSet<string> assemblyNames = new();
+
+foreach (AssemblyRule rule in blueprint.Assemblies)
+    assemblyNames.Add(rule.Name);
+
+foreach (AssemblyRule rule in blueprint.Assemblies) {
+    foreach (string reference in rule.AllowedReferences) {
+        if (!assemblyNames.Contains(reference) && !reference.StartsWith("Unity"))
+            problems.Add($"assemblies.{rule.Id}: allowed reference '{reference}' is not an assembly in this blueprint.");
+    }
+}`;
 ---
 
-<Base title="Unity Toolkit" description="AntreasKouloumis UTK: the reusable Unity package behind my own projects. Animation handlers, pooling, 3D layout groups, a data provider and editor tooling.">
+<Base title="Unity Builder Tools" description="DailyCarry, a reusable Unity toolkit, and MasonMark, which captures a studio's Unity house style as a blueprint and flags drift.">
   <header class="hero hero--project">
     <img class="hero-video" src="/images/toolkit-banner.webp" alt="" width="1920" height="900" />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-inner">
       <a class="back" href="/">Back to all work</a>
-      <h1 class="display-name">Unity Toolkit</h1>
-      <p class="lead">The reusable Unity package behind my own projects, installed as a git UPM package.</p>
+      <h1 class="display-name">Unity Builder Tools</h1>
+      <p class="lead">A shared toolkit and a house style keeper for Unity projects.</p>
     </div>
   </header>
 
@@ -85,17 +106,18 @@ public static MainToolbarElement ToolbarButton() { /* toggles between the two */
     <div class="container overview-grid">
       <h2 id="overview-head">Overview</h2>
       <div class="prose">
-        <p>AntreasKouloumis UTK collects the code I kept rewriting between projects: animation handlers, pooling, world-space layout and editor tooling. It drops into any project as a git package, and from there I manage it in one place: every project pins a tagged release and updates when I choose.</p>
-        <p>The full source is public on <a href="https://github.com/AntreasKouloumis/AntreasKouloumisUTK">GitHub</a>. This page shows the structure and a few excerpts.</p>
+        <p>Two Unity packages for how a game gets built. DailyCarry collects the code I kept rewriting between projects: ScriptableObject data and pooling, code-driven animation, opt-in logging I can switch per class from the phone, and editor tooling. It drops into any project as a git package, and every project pins a tagged release and updates when I choose.</p>
+        <p>MasonMark keeps projects built the same way. It captures a project's house style as a blueprint, so new projects start from it and drift shows up before it spreads.</p>
+        <p>Both are released as OpusGrade, next to my <a href="/projects/ai-plugins-for-unity">AI plugins for Unity</a>. The source is public on GitHub: <a href="https://github.com/AntreasKouloumis/DailyCarry">DailyCarry</a> and <a href="https://github.com/AntreasKouloumis/MasonMark">MasonMark</a>.</p>
       </div>
     </div>
     <div class="container">
       <dl class="sheet">
-        <div class="sheet-row"><dt>Package</dt><dd class="num">com.antreaskouloumis.utk, v1.0.1</dd></div>
+        <div class="sheet-row"><dt>Packages</dt><dd class="num">com.opusgrade.dailycarry, v2.1.0<br />com.opusgrade.masonmark, v0.1.0 in development</dd></div>
         <div class="sheet-row"><dt>Unity</dt><dd>Unity 6</dd></div>
         <div class="sheet-row">
           <dt>Stack</dt>
-          <dd><ul class="stack-list"><li>C#</li><li>Unity Package Manager</li><li>UniTask</li><li>uGUI</li><li>Editor scripting</li></ul></dd>
+          <dd><ul class="stack-list"><li>C#</li><li>Unity Package Manager</li><li>UniTask</li><li>uGUI</li><li>Editor scripting</li><li>Agent Skills</li></ul></dd>
         </div>
       </dl>
     </div>
@@ -103,9 +125,20 @@ public static MainToolbarElement ToolbarButton() { /* toggles between the two */
 
   <section aria-labelledby="inside-head">
     <div class="container">
-      <h2 id="inside-head" class="section-head">What is inside</h2>
+      <h2 id="inside-head" class="section-head">DailyCarry</h2>
       <dl class="sheet">
         {modules.map(([name, text]) => (
+          <div class="sheet-row"><dt>{name}</dt><dd>{text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="mason-head">
+    <div class="container">
+      <h2 id="mason-head" class="section-head">MasonMark</h2>
+      <dl class="sheet">
+        {masonParts.map(([name, text]) => (
           <div class="sheet-row"><dt>{name}</dt><dd>{text}</dd></div>
         ))}
       </dl>
@@ -136,6 +169,13 @@ public static MainToolbarElement ToolbarButton() { /* toggles between the two */
             <p>A toolbar button next to Play switches a project between the released package and a local clone, so I can fix the toolkit from inside the game that needs the fix, then tag a release.</p>
           </div>
           <Code code={liveEdit} lang="csharp" theme="github-dark-default" class="code" />
+        </article>
+        <article class="excerpt">
+          <div class="excerpt-text">
+            <h3>Blueprint checks</h3>
+            <p>Before MasonMark trusts a blueprint, it checks the blueprint itself. A layering rule that names an assembly the blueprint never defines is a typo, and every drift check built on it would be wrong.</p>
+          </div>
+          <Code code={blueprintCheck} lang="csharp" theme="github-dark-default" class="code" />
         </article>
       </div>
     </div>
