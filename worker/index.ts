@@ -43,17 +43,22 @@ export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
 
-    if (unveiled) {
+    // UNLOCK_CODE holds the access code, or OPEN to let everyone in without the code page,
+    // or CLOSED to keep everyone out. Set it with "Set Password Portfolio.bat" in the Projects folder.
+    const code = env.UNLOCK_CODE?.trim();
+    const open = code?.toUpperCase() === 'OPEN';
+    const closed = code?.toUpperCase() === 'CLOSED';
+
+    if (unveiled || open) {
       if (url.pathname.startsWith('/locked')) return redirect('/');
       return env.ASSETS.fetch(request);
     }
 
-    const code = env.UNLOCK_CODE;
 
     if (url.pathname === '/unlock' && request.method === 'POST') {
       const form = await request.formData();
       const next = safePath(form.get('next'));
-      if (code && String(form.get('code') ?? '').trim() === code) {
+      if (code && !closed && String(form.get('code') ?? '').trim() === code) {
         return redirect(next, `${COOKIE}=${await token(code)}; Path=/; Max-Age=${MONTH}; HttpOnly; Secure; SameSite=Lax`);
       }
       return redirect(`/locked/?e=1&next=${encodeURIComponent(next)}`);
@@ -61,7 +66,7 @@ export default {
 
     if (OPEN.some((pattern) => pattern.test(url.pathname))) return env.ASSETS.fetch(request);
 
-    if (code && readCookie(request, COOKIE) === (await token(code))) {
+    if (code && !closed && readCookie(request, COOKIE) === (await token(code))) {
       const response = await env.ASSETS.fetch(request);
       const unlocked = new Response(response.body, response);
       unlocked.headers.set('Cache-Control', 'private, max-age=3600');
