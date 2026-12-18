@@ -69,7 +69,8 @@ export default {
     if (code && !closed && readCookie(request, COOKIE) === (await token(code))) {
       const response = await env.ASSETS.fetch(request);
       const unlocked = new Response(response.body, response);
-      unlocked.headers.set('Cache-Control', 'private, max-age=3600');
+      // no-cache: the browser keeps its copy but checks for a newer one, so a deploy shows at once
+      unlocked.headers.set('Cache-Control', 'private, no-cache');
       unlocked.headers.set('X-Robots-Tag', 'noindex');
       return unlocked;
     }
