@@ -24,6 +24,7 @@ const projects = defineCollection({
     }).optional(), // someone who supervised this work; contact details only on request
     stack: z.array(z.string()),
     youtube: z.string().optional(), // YouTube video ID only
+    downloads: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // installers in /public/downloads
     heroVideo: z.string().optional(), // muted loop in /public/video, used as the banner and hover preview
     gallery: z.array(z.string()).default([]),
     highlights: z.array(

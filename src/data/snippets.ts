@@ -187,4 +187,61 @@ foreach (AssemblyRule rule in blueprint.Assemblies) {
 }`,
     },
   ],
+  'desktop-tools': [
+    {
+      title: 'Reserving a strip of the screen',
+      text: 'RibbonFeed registers as a Windows app bar, the same mechanism the taskbar uses. Windows hands back a strip along the chosen edge, and maximised windows then stop above or below the ribbon instead of covering it.',
+      code: `public static Rectangle AppBarPlace(IntPtr window, uint edge, Rectangle screen, int height) {
+    AppBarData d = Data(window, 0);
+    d.Edge = edge;
+    d.Bounds.Left = screen.Left;
+    d.Bounds.Right = screen.Right;
+    d.Bounds.Top = edge == EdgeTop ? screen.Top : screen.Bottom - height;
+    d.Bounds.Bottom = edge == EdgeTop ? screen.Top + height : screen.Bottom;
+    SHAppBarMessage(AbmQueryPos, ref d);   // Windows moves the strip clear of the taskbar
+    if (edge == EdgeTop) d.Bounds.Bottom = d.Bounds.Top + height;
+    else d.Bounds.Top = d.Bounds.Bottom - height;
+    SHAppBarMessage(AbmSetPos, ref d);     // reserve it
+    return Rectangle.FromLTRB(d.Bounds.Left, d.Bounds.Top, d.Bounds.Right, d.Bounds.Bottom);
+}`,
+    },
+    {
+      title: 'Dealing the feeds in turn',
+      text: 'Each feed is read on its own and cut to its newest headlines. The ribbon then takes one headline from every feed per round, so a feed that posts fifty stories an hour never drowns out one that posts five.',
+      code: `public static List<Headline> Fetch(IList<string> urls, int perFeed, out List<string> errors) {
+    var lists = new List<List<Headline>>();
+    var failed = new List<string>();
+    foreach (string url in urls) {
+        try { lists.Add(Read(url).OrderByDescending(h => h.Published).Take(Math.Max(1, perFeed)).ToList()); }
+        catch (Exception e) { failed.Add(url + ": " + e.Message); }
+    }
+    errors = failed;
+
+    var all = new List<Headline>();
+    for (int i = 0; lists.Any(l => i < l.Count); i++)
+        foreach (List<Headline> l in lists)
+            if (i < l.Count) all.Add(l[i]);
+    return all;
+}`,
+    },
+    {
+      title: 'Sorting a project by what it is',
+      text: 'LaunchWick looks inside each folder to decide which section it goes in and which buttons it gets. A folder of two or more repos is a suite, a Unity or Unreal project is a game, and an Astro site with a Cloudflare worker is a website.',
+      code: `public static string Detect(string folder) {
+    if (!Directory.Exists(folder)) return null;
+    bool repo = Projects.IsRepo(folder);
+    if (!repo && Projects.Repos(folder).Count >= 2) return "Suites";
+    if (Projects.IsGame(folder)) return "Games";
+    if (Projects.AppType(folder) != null) return "Apps";
+    string worker = Projects.WorkerName(folder);
+    bool siteProject = Projects.HasDevScriptIn(folder)
+        || Directory.GetFiles(folder, "astro.config.*").Length > 0;
+    if (repo && worker != null && siteProject) return "Websites";
+    if (worker != null) return "Web apps";
+    if (!repo && Projects.Games(folder).Count > 0) return "Games";
+    if (repo || Projects.HasDevScriptIn(folder)) return "Other";
+    return null;
+}`,
+    },
+  ],
 };

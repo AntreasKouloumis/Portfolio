@@ -156,6 +156,11 @@ a:hover {
     white-space: nowrap;
     max-width: none;
   }
+  /* With two buttons beside it the subtitle wraps instead */
+  .hero-foot:has(.actions .btn + .btn) .lead {
+    white-space: normal;
+    max-width: 52ch;
+  }
 }
 .hero-foot .actions {
   justify-content: flex-end;

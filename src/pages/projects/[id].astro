@@ -37,9 +37,10 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
       <h1 class="display-name">{d.title}</h1>
       <div class="hero-foot">
         <p class="lead">{d.tagline}</p>
-        {d.youtube && (
+        {(d.youtube || d.downloads.length > 0) && (
           <div class="actions">
-            <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${d.youtube}`} data-reel={d.youtube}>Watch the trailer</a>
+            {d.youtube && <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${d.youtube}`} data-reel={d.youtube}>Watch the trailer</a>}
+            {d.downloads.map((dl, i) => <a class={i === 0 && !d.youtube ? 'btn btn--primary' : 'btn'} href={dl.href} download>{dl.label}</a>)}
           </div>
         )}
       </div>
