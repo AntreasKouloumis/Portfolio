@@ -27,7 +27,7 @@ stack:
   - RSS and Atom
 highlights:
   - name: "LaunchWick"
-    role: "Project panel, v0.2.0"
+    role: "Project panel, v0.3.0"
     challenge: "Shipping a dozen projects meant a folder of bats and a File Explorer window I kept going in and out of."
     solution: "One small panel that sorts every project folder by what it is, a suite, website, game, app or web app, and gives each kind its buttons: open in Unity or Unreal, commit, discard, publish, set site access and deploy. A dot turns amber when a repo has work that is not pushed yet."
     impact: "Every project I ship goes out from it, and it installs itself for anyone, with no admin rights needed."
