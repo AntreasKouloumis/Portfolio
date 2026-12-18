@@ -14,9 +14,9 @@ gallery:
   - /images/desktop-tools/ribbonfeed-settings.webp
 downloads:
   - label: Download LaunchWick
-    href: /downloads/LaunchWick.exe
+    href: https://github.com/AntreasKouloumis/LaunchWick/releases/latest/download/LaunchWick.exe
   - label: Download RibbonFeed
-    href: /downloads/RibbonFeed.exe
+    href: https://github.com/AntreasKouloumis/RibbonFeed/releases/latest/download/RibbonFeed.exe
 stack:
   - C#
   - .NET Framework 4.8

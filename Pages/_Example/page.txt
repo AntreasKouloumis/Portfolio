@@ -1,0 +1,25 @@
+Title: Example Project
+Tagline: One line that says what it is, shown under the title and in the list
+Company: Personal project
+Role: Author
+Start: 2026-12
+End:
+Stack: Unity, C#, Meta Quest
+Clients:
+YouTube:
+Draft: no
+
+Everything after the first empty line is the overview. Write plain paragraphs,
+with an empty line between them. **Bold**, *italic* and [links](https://example.com) work.
+
+== First highlight
+Role: What you did, in a few words
+Challenge: The problem
+Solution: How you solved it
+Impact: What came of it
+
+== Second highlight
+Role: Leave out the == blocks if the page needs no case study
+Challenge:
+Solution:
+Impact:

@@ -3,8 +3,13 @@ import { glob } from 'astro/loaders';
 
 // One Markdown file per project in src/content/projects/.
 // The file name becomes the URL: exercise-gaming.md -> /projects/exercise-gaming
+// Folders in Pages/ are turned into files in src/content/projects/pages/ by scripts/pages.mjs.
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/projects',
+    generateId: ({ entry }) => entry.replace(/^pages\//, '').replace(/\.md$/, ''),
+  }),
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
