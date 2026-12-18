@@ -1,13 +1,14 @@
 // Turns every folder in Pages/ into a project page.
 // Pages/<Name>/page.txt holds the text; images in the folder become the banner,
 // the list image and the gallery; .exe, .zip, .msi and .pdf files become download buttons.
-// Runs before `npm run dev` and `npm run build`. Folders starting with _ are skipped.
+// astro.config.mjs runs it at every dev and build, and again whenever Pages/ changes while Run is open.
+// Folders starting with _ are skipped. Run it by hand with: node scripts/pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pagesDir = path.join(root, 'Pages');
+export const pagesDir = path.join(root, 'Pages');
 const outMd = path.join(root, 'src/content/projects/pages');
 const outImg = path.join(root, 'public/images/pages');
 const outDl = path.join(root, 'public/downloads/pages');
@@ -23,7 +24,7 @@ const fresh = (src, dst) => fs.existsSync(dst) && fs.statSync(dst).mtimeMs >= fs
 
 // "Key: value" lines, then the overview, then "== Name" blocks for the case study
 function parse(text, folder) {
-  const lines = text.replace(/\r/g, '').split('\n');
+  const lines = text.replace(/^\uFEFF/, '').replace(/\r/g, '').split('\n');
   const fields = {};
   let i = 0;
   for (; i < lines.length; i++) {
@@ -72,6 +73,7 @@ async function image(src, dstDir, name) {
   return path.basename(dst);
 }
 
+export async function buildPages() {
 const problems = [];
 const made = new Set();
 const folders = fs.existsSync(pagesDir)
@@ -155,3 +157,7 @@ for (const dir of [outMd, outImg, outDl]) {
 
 console.log(`Pages: ${made.size} page${made.size === 1 ? '' : 's'} from Pages/` + (made.size ? ` (${[...made].join(', ')})` : ''));
 for (const p of problems) console.log('  ' + p);
+return made.size;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildPages();
