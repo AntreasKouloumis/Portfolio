@@ -20,10 +20,7 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
     <div class="hero-scrim" aria-hidden="true"></div>
     <img class="hero-me" src="/images/anti.webp" alt="" width="1143" height="1100" />
     <div class="container hero-inner">
-      <div class="name-row">
-        <h1 class="display-name">{site.name}</h1>
-        <img class="name-me" src="/images/anti.webp" alt="" width="1143" height="1100" />
-      </div>
+      <h1 class="display-name">{site.name}</h1>
       <div class="hero-foot">
         <div class="hero-copy">
           <p class="lead">{site.sentence}</p>
@@ -130,7 +127,7 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-copy,
-  .hero--home .shipped {
+  .hero--home :global(.shipped) {
     position: relative;
     z-index: 3;
   }
@@ -148,13 +145,10 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
     font-size: clamp(3.75rem, 7.5vw, 7.1875rem);
     white-space: nowrap;
   }
-  /* On phones the photo moves beside the name, smaller, in the page flow */
-  .name-me {
-    display: none;
-  }
+  /* On phones the photo stands in the bottom right corner, beside smaller client logos */
   @media (max-width: 48rem) {
-    .hero-me {
-      display: none;
+    .hero--home {
+      --me-h: 23svh;
     }
     .hero--home .hero-inner {
       width: 100%;
@@ -163,24 +157,15 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
     .hero--home .lead {
       max-width: 100%;
     }
-    .name-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) min(34vw, 160px);
-      align-items: end;
-      gap: var(--space-sm);
-      min-width: 0;
+    .hero--home :global(.shipped) {
+      padding-right: calc(var(--me-w) - var(--gutter));
     }
-    .name-me {
-      display: block;
-      justify-self: end;
-      width: 100%;
-      max-width: 180px;
-      height: auto;
-      margin-right: calc(-1 * var(--gutter));
-      mask-image: linear-gradient(to bottom, var(--color-black) 70%, transparent 100%);
+    .hero--home :global(.logo-strip) {
+      grid-template-columns: repeat(2, max-content);
+      zoom: 0.68;
     }
     .hero--home .display-name {
-      font-size: clamp(2.25rem, 10.5vw, 4rem);
+      font-size: clamp(2.75rem, 13vw, 4rem);
       white-space: normal;
     }
   }
