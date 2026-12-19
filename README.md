@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/icon.png" width="96" alt="Antreas Kouloumis"></p>
+
 # antreaskouloumis.com
 
 Source of my portfolio site, built with [Astro](https://astro.build) and deployed on Cloudflare Workers.
