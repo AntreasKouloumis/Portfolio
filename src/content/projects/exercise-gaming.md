@@ -17,16 +17,7 @@ stack:
   - PC broadcast clients
 youtube: z6pBVd062hs
 heroVideo: /video/exercise-gaming.mp4
-gallery:
-  - /images/exercise-gaming/mixed-reality-match.webp
-  - /images/exercise-gaming/exerbeast-fight.webp
-  - /images/exercise-gaming/arena-floor.webp
-  - /images/exercise-gaming/captury-calibration.webp
-  - /images/exercise-gaming/exerbeast-arena.webp
-  - /images/exercise-gaming/laser-dodge.webp
-  - /images/exercise-gaming/player-in-arena.webp
-  - /images/exercise-gaming/exerbeast-platforms.webp
-  - /images/exercise-gaming/block-wall.webp
+# Gallery: every image in public/images/exercise-gaming/, in name order (01, 02, ...)
 highlights:
   - name: "Active Esports Arena"
     role: "Owner of game modes, player allocation and localisation"

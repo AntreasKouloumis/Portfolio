@@ -17,6 +17,7 @@ const projects = defineCollection({
     href: z.string().optional(), // link to a page of its own instead of /projects/<id>
     still: z.string().optional(), // image for the list when there is no heroVideo
     thumb: z.string().optional(), // list image only, when it should differ from the banner
+    suite: z.string().optional(), // suite name with an icon in /public/images/icons, e.g. OpusGrade
     company: z.string(),
     role: z.string(),
     start: z.string(), // e.g. "2025-01"

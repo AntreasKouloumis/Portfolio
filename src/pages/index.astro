@@ -8,22 +8,26 @@ import { period, duration, byListOrder, projectHref, projectStill } from '../lib
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(byListOrder);
 const poster = (video?: string) => video?.replace(/\.mp4$/, '.jpg');
 const employer = (name: string) => site.employers.find((e) => e.name === name);
+
 ---
 
 <Base>
-  <header class="hero">
+  <header class="hero hero--home">
     <video class="hero-video" autoplay muted loop playsinline preload="auto" poster={site.heroVideo.poster} aria-label="Showreel: commentator avatars, NHL and NFL broadcasts, full-body arenas, VR training">
       <source src={site.heroVideo.webm} type="video/webm" />
       <source src={site.heroVideo.mp4} type="video/mp4" />
     </video>
     <div class="hero-scrim" aria-hidden="true"></div>
+    <img class="hero-me" src="/images/anti.webp" alt="" width="1143" height="1100" />
     <div class="container hero-inner">
       <h1 class="display-name">{site.name}</h1>
       <div class="hero-foot">
-        <p class="lead">{site.sentence}</p>
-        <div class="actions">
-          <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${site.showreel}`} data-reel={site.showreel}>Watch the showreel</a>
-          <a class="btn" href="#work">See the work</a>
+        <div class="hero-copy">
+          <p class="lead">{site.sentence}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${site.showreel}`} data-reel={site.showreel}>Watch the showreel</a>
+            <a class="btn" href="#work">See the work</a>
+          </div>
         </div>
       </div>
       <Shipped />
@@ -91,3 +95,71 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
   </section>
 
 </Base>
+
+<style>
+  /* Home banner: the showreel full-bleed, the cutout photo flush right in front of the name */
+  .hero--home {
+    --me-h: min(58svh, 600px);
+    --me-w: calc(var(--me-h) * 1.039);
+    min-height: 100svh;
+    isolation: isolate;
+  }
+  .hero--home .hero-scrim {
+    background:
+      linear-gradient(to top, var(--color-paper) 0%, var(--scrim-strong) 20%, transparent 50%),
+      linear-gradient(to right, var(--scrim-mid) 0%, transparent 45%);
+  }
+  .hero-me {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: var(--me-h);
+    width: auto;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, var(--color-black) 78%, transparent 100%);
+  }
+  .hero--home .hero-inner {
+    margin-inline: 0;
+    width: calc(100% - var(--me-w) + 11rem);
+  }
+  .hero--home .hero-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-copy,
+  .hero--home .shipped {
+    position: relative;
+    z-index: 3;
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .hero--home .hero-foot .actions {
+    justify-content: flex-start;
+  }
+  /* The name where it always was, one step up the type scale (x 1.25), behind the photo where they meet */
+  .hero--home .display-name {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(3.75rem, 7.5vw, 7.1875rem);
+    white-space: nowrap;
+  }
+  @media (max-width: 48rem) {
+    .hero--home {
+      --me-h: 42svh;
+    }
+    .hero-me {
+      top: 6svh;
+      bottom: auto;
+    }
+    .hero--home .hero-inner {
+      width: auto;
+      padding-top: 44svh;
+    }
+    .hero--home .display-name {
+      font-size: clamp(2.75rem, 13vw, 4rem);
+      white-space: normal;
+    }
+  }
+</style>

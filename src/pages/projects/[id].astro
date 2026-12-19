@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import { Code } from 'astro:components';
 import { snippets } from '../../data/snippets';
@@ -6,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import { period, duration, byListOrder, projectHref, projectStill } from '../../lib/format';
 import { references } from '../../lib/contact';
 import Shipped from '../../components/Shipped.astro';
+import { galleryFor, publicExists } from '../../lib/media';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft && !data.href);
@@ -19,6 +21,10 @@ const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(by
 const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
 const code = snippets[project.id] ?? [];
 const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
+const gallery = galleryFor(project);
+const still = publicExists(d.still) ? d.still : gallery[0];
+const icon = (name: string) => (existsSync(`public/images/icons/${name}.webp`) ? `/images/icons/${name}.webp` : undefined);
+const suiteIcon = d.suite ? icon(d.suite) : undefined;
 ---
 
 <Base title={d.title} description={d.tagline}>
@@ -28,12 +34,18 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
         <source src={d.heroVideo} type="video/mp4" />
       </video>
     )}
-    {!d.heroVideo && d.still && (
-      <img class="hero-video" src={d.still} alt="" width="1920" height="900" />
+    {!d.heroVideo && still && (
+      <img class="hero-video" src={still} alt="" width="1920" height="900" />
     )}
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-inner">
       <a class="back" href={`/#${project.id}`}>Back to all work</a>
+      {d.suite && (
+        <p class="suite">
+          {suiteIcon && <img src={suiteIcon} alt="" width="28" height="28" />}
+          Part of {d.suite}
+        </p>
+      )}
       <h1 class="display-name">{d.title}</h1>
       <div class="hero-foot">
         <p class="lead">{d.tagline}</p>
@@ -74,20 +86,20 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
     </div>
   </section>
 
-  {d.gallery.length > 0 && (
+  {gallery.length > 0 && (
     <section class="gallery-section" aria-labelledby="gallery-head">
       <div class="container">
         <h2 id="gallery-head">Into the world</h2>
         <div class="gallery">
-          {d.gallery.slice(0, 5).map((src, i) => (
+          {gallery.slice(0, 5).map((src, i) => (
             <figure class={i === 0 ? 'gallery-lead' : undefined}>
               <a href={src} data-zoom aria-label={`Open ${d.title}, view ${i + 1}, larger`}>
                 <img src={src} alt={`${d.title}, view ${i + 1}`} loading="lazy" width="1024" height="1024" />
-                {i === 4 && d.gallery.length > 5 && <span class="gallery-more" aria-hidden="true">+{d.gallery.length - 5}</span>}
+                {i === 4 && gallery.length > 5 && <span class="gallery-more" aria-hidden="true">+{gallery.length - 5}</span>}
               </a>
             </figure>
           ))}
-          {d.gallery.slice(5).map((src, i) => (
+          {gallery.slice(5).map((src, i) => (
             <a href={src} data-zoom hidden aria-label={`Open ${d.title}, view ${i + 6}, larger`}></a>
           ))}
         </div>
@@ -121,7 +133,10 @@ const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
         <div class="study-tabs" role="tablist" aria-label="Case study highlights">
           {d.highlights.map((h, i) => (
             <button type="button" class="study-tab" role="tab" id={`study-tab-${i}`} aria-controls={`study-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
-              <span class="study-tab-name">{h.name}</span>
+              <span class="study-tab-name">
+                {icon(h.name) && <img class="study-tab-icon" src={icon(h.name)} alt="" width="40" height="40" />}
+                {h.name}
+              </span>
               <span class="highlight-role">{h.role}</span>
             </button>
           ))}

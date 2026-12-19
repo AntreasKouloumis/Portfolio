@@ -24,16 +24,7 @@ stack:
   - Moodle LMS
 youtube: RBVY-ynjW4k
 heroVideo: /video/vocational-training.mp4
-gallery:
-  - /images/vocational-training/vr-safety-forklift.webp
-  - /images/vocational-training/enercon-nacelle.webp
-  - /images/vocational-training/dry-ice-blasting.webp
-  - /images/vocational-training/ar-hazard-map.webp
-  - /images/vocational-training/vr-safety-fire.webp
-  - /images/vocational-training/vr-safety-briefing.webp
-  - /images/vocational-training/enercon-tools.webp
-  - /images/vocational-training/sign-recognition.webp
-  - /images/vocational-training/vr-safety-extinguisher.webp
+# Gallery: every image in public/images/vocational-training/, in name order (01, 02, ...)
 highlights:
   - name: "VR Safety Awareness"
     role: "Designer and developer"

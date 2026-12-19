@@ -1,6 +1,7 @@
 ---
 title: AI Plugins for Unity
 tagline: Seven AI tools for Unity that audit a game or remix it into a new genre
+suite: LudoGrade
 company: Personal project
 role: Author
 start: "2026-12"
