@@ -1,6 +1,7 @@
 ---
 title: Unity Builder Tools
 tagline: A shared toolkit and a house style keeper for Unity projects
+suite: OpusGrade
 company: Personal project
 role: Author
 start: "2026-09"

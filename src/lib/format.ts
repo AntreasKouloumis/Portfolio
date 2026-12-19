@@ -1,4 +1,5 @@
 import site from '../data/site.json';
+import { galleryFor, publicExists } from './media';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -29,9 +30,10 @@ export function projectHref(p: { id: string; data: { href?: string } }) {
   return p.data.href ?? `/projects/${p.id}`;
 }
 
-/** Image shown for a project in lists */
-export function projectStill(p: { data: { heroVideo?: string; still?: string; thumb?: string } }) {
-  return p.data.thumb ?? p.data.heroVideo?.replace(/\.mp4$/, '.jpg') ?? p.data.still;
+/** Image shown for a project in lists: the first of thumb, video poster or still that exists, else its first gallery image */
+export function projectStill(p: { id: string; data: { heroVideo?: string; still?: string; thumb?: string; gallery?: string[] } }) {
+  const pick = [p.data.thumb, p.data.heroVideo?.replace(/\.mp4$/, '.jpg'), p.data.still].find(publicExists);
+  return pick ?? galleryFor(p)[0];
 }
 
 /** Length of a role, both end months counted: "1 year", "3 years 6 months", "3 months" */

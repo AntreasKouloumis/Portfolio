@@ -21,16 +21,7 @@ stack:
   - Mock HMD
 youtube: 50gmWlZLqVE
 heroVideo: /video/sports-broadcasting.mp4
-gallery:
-  - /images/sports-broadcasting/commentator-in-vr.webp
-  - /images/sports-broadcasting/broadcast-control-room.webp
-  - /images/sports-broadcasting/simpsons-presenters.webp
-  - /images/sports-broadcasting/big-city-greens-players.webp
-  - /images/sports-broadcasting/commentator-on-set.webp
-  - /images/sports-broadcasting/simpsons-skatepark.webp
-  - /images/sports-broadcasting/goal-replay.webp
-  - /images/sports-broadcasting/multiversus-nhl.webp
-  - /images/sports-broadcasting/commentary-booth.webp
+# Gallery: every image in public/images/sports-broadcasting/, in name order (01, 02, ...)
 highlights:
   - name: "Commentator avatars"
     role: "Owner across all three broadcasts"

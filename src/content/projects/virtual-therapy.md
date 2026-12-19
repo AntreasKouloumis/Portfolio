@@ -17,22 +17,7 @@ stack:
   - Firebase Auth, Firestore, Functions, App Hosting
   - GitHub Actions
 heroVideo: /video/virtual-therapy.mp4
-gallery:
-  - /images/virtual-therapy/painting-snowman.webp
-  - /images/virtual-therapy/floating-platforms.webp
-  - /images/virtual-therapy/drawing-in-the-air.webp
-  - /images/virtual-therapy/painting-together.webp
-  - /images/virtual-therapy/basketball-court.webp
-  - /images/virtual-therapy/platforms-over-the-house.webp
-  - /images/virtual-therapy/buiten-samen.webp
-  - /images/virtual-therapy/binnen-groepsruimte.webp
-  - /images/virtual-therapy/binnen-materialen.webp
-  - /images/virtual-therapy/binnen-samen-oefenen.webp
-  - /images/virtual-therapy/buiten-oefenruimte.webp
-  - /images/virtual-therapy/rooftop-platforms.webp
-  - /images/virtual-therapy/group-ball-game.webp
-  - /images/virtual-therapy/garden-materials.webp
-  - /images/virtual-therapy/indoor-activities.webp
+# Gallery: every image in public/images/virtual-therapy/, in name order (01, 02, ...)
 highlights:
   - name: "vrhealthexperience.nl"
     role: "Product owner and developer"

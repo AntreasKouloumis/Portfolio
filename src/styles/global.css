@@ -483,8 +483,28 @@ section {
   color: var(--color-ink);
 }
 .study-tab-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   font: 600 var(--text-xl)/1.2 var(--font-display);
   letter-spacing: var(--tracking-display);
+}
+.study-tab-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.suite {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+.suite img {
+  width: 28px;
+  height: 28px;
 }
 .highlight-role {
   color: var(--color-muted);

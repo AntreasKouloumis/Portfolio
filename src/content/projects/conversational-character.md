@@ -16,10 +16,7 @@ stack:
   - Sequencer
   - Control Rig
 heroVideo: /video/conversational-character.mp4
-gallery:
-  - /images/conversational-character/metahuman-speaking.webp
-  - /images/conversational-character/metahuman-listening.webp
-  - /images/conversational-character/metahuman-mid-sentence.webp
+# Gallery: every image in public/images/conversational-character/, in name order (01, 02, ...)
 highlights:
   - name: "Unity on Android"
     role: "Developer"
