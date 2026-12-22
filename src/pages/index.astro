@@ -18,12 +18,11 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
       <source src={site.heroVideo.mp4} type="video/mp4" />
     </video>
     <div class="hero-scrim" aria-hidden="true"></div>
-    <img class="hero-me" src="/images/anti.webp" alt="" width="1143" height="1100" />
     <div class="container hero-inner">
       <h1 class="display-name">{site.name}</h1>
       <div class="hero-foot">
         <div class="hero-copy">
-          <p class="lead">{site.sentence}</p>
+          <p class="lead">{site.sentence.replace('full-body', 'full\u2011body')}</p>
           <div class="actions">
             <a class="btn btn--primary" href={`https://www.youtube.com/watch?v=${site.showreel}`} data-reel={site.showreel}>Watch the showreel</a>
             <a class="btn" href="#work">See the work</a>
@@ -33,6 +32,16 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
       <Shipped />
     </div>
   </header>
+
+  <section class="me">
+    <div class="me-band" aria-hidden="true">
+      <div class="me-track">
+        {[...site.scrollWords, ...site.scrollWords].map((word) => <span>{word}</span>)}
+      </div>
+    </div>
+    <div class="me-shadow" aria-hidden="true"></div>
+    <img class="me-photo" src="/images/anti.webp" alt={`${site.name} lifting a VR headset off his eyes`} width="1143" height="1100" />
+  </section>
 
   <section class="stats" aria-label="In numbers">
     <div class="container">
@@ -97,76 +106,169 @@ const employer = (name: string) => site.employers.find((e) => e.name === name);
 </Base>
 
 <style>
-  /* Home banner: the showreel full-bleed, the cutout photo flush right in front of the name */
+  /* Home banner: the showreel full-bleed behind the name */
   .hero--home {
-    --me-h: min(58svh, 600px);
-    --me-w: calc(var(--me-h) * 1.039);
+    --band-h: clamp(20rem, 56svh, 36rem);
     min-height: 100svh;
     isolation: isolate;
   }
+  /* Dark behind the text on the left and along the bottom, clear at the top right where the video plays */
   .hero--home .hero-scrim {
     background:
-      linear-gradient(to top, var(--color-paper) 0%, var(--scrim-strong) 20%, transparent 50%),
-      linear-gradient(to right, var(--scrim-mid) 0%, transparent 45%);
-  }
-  .hero-me {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    height: var(--me-h);
-    width: auto;
-    pointer-events: none;
-    mask-image: linear-gradient(to bottom, var(--color-black) 78%, transparent 100%);
+      linear-gradient(to top, var(--color-paper) 0%, var(--scrim-strong) 24%, transparent 78%),
+      linear-gradient(to right, var(--scrim-strong) 0%, var(--scrim-mid) 42%, transparent 78%);
   }
   .hero--home .hero-inner {
-    margin-inline: 0;
-    width: calc(100% - var(--me-w) + 11rem);
+    gap: var(--space-lg);
+    padding-bottom: var(--space-2xl);
   }
   .hero--home .hero-foot {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-copy,
-  .hero--home :global(.shipped) {
-    position: relative;
-    z-index: 3;
-  }
   .hero-copy {
     display: grid;
-    gap: var(--space-lg);
+    gap: var(--space-xl);
+  }
+  .hero--home .lead {
+    max-width: 44ch;
+    font-size: clamp(1.1875rem, 0.6vw + 1rem, 1.5rem);
+    font-weight: 500;
+    color: var(--color-ink);
   }
   .hero--home .hero-foot .actions {
     justify-content: flex-start;
   }
-  /* The name where it always was, one step up the type scale (x 1.25), behind the photo where they meet */
+  /* The name, one step up the type scale (x 1.25) */
   .hero--home .display-name {
-    position: relative;
-    z-index: 1;
     font-size: clamp(3.75rem, 7.5vw, 7.1875rem);
     white-space: nowrap;
   }
-  /* On phones the photo stands in the bottom right corner, beside smaller client logos */
-  @media (max-width: 48rem) {
-    .hero--home {
-      --me-h: 23svh;
-    }
-    .hero--home .hero-inner {
-      width: 100%;
-      min-width: 0;
-    }
-    .hero--home .lead {
-      max-width: 100%;
-    }
+
+  /* Client logos: always one row (two even rows of four on phones). On wide screens the row
+     ends where the photo starts, elsewhere it sits above the photo */
+  .hero--home :global(.shipped) {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+  .hero--home :global(.logo-strip) {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    max-width: 56rem;
+  }
+  .hero--home :global(.logo-strip img) {
+    max-width: none;
+  }
+  @media (min-width: 90rem), (min-width: 80rem) and (min-aspect-ratio: 8/5) {
     .hero--home :global(.shipped) {
-      padding-right: calc(var(--me-w) - var(--gutter));
+      margin-right: max(0px, var(--band-h) * 1.23 - max(0px, (100vw - var(--container)) / 2) - var(--gutter));
     }
-    .hero--home :global(.logo-strip) {
-      grid-template-columns: repeat(2, max-content);
-      zoom: 0.68;
+  }
+  @media not all and (min-width: 90rem) {
+    @media not all and (min-width: 80rem) and (min-aspect-ratio: 8/5) {
+      .hero--home .hero-inner {
+        padding-bottom: calc(var(--band-h) * 0.27 + var(--space-lg));
+      }
+    }
+  }
+
+  /* Accent section: giant type scrolls behind the cutout photo, which stands on the
+     bottom edge, flush right, and rises out of the section over the banner */
+  .me {
+    --band-h: clamp(20rem, 56svh, 36rem); /* same value as .hero--home, which keeps its logos clear of the photo */
+    position: relative;
+    isolation: isolate;
+    height: var(--band-h);
+    padding-block: 0;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .me-band {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .me-track {
+    display: flex;
+    flex: none;
+    animation: me-scroll 190s linear infinite;
+  }
+  .me-track span {
+    flex: none;
+    position: relative;
+    top: -0.026em; /* centres the capitals, which sit low in this font's line */
+    padding-right: 0.3em;
+    font-family: var(--font-poster);
+    font-style: italic;
+    font-weight: 900;
+    font-size: calc(var(--band-h) * 1.32); /* capitals fill about 88% of the section height */
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.022em currentColor; /* one step heavier than the font's black weight */
+  }
+  .me-photo,
+  .me-shadow {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: calc(var(--band-h) * 1.25);
+    pointer-events: none;
+  }
+  .me-photo {
+    width: auto;
+    max-width: none;
+    mask-image: linear-gradient(to bottom, var(--color-black) 84%, transparent 100%);
+  }
+  /* The same photo again behind it, offset up and to the left, in high contrast with a purple
+     wash. It is wider by the offset, so its right side still meets the screen edge. Layers from the top: the section colour at the bottom, so the type never
+     shows through the faded photo; deep purple shadows; the purple wash; the photo over itself
+     for contrast; grey; the photo */
+  .me-shadow {
+    --offset: calc(var(--band-h) * 0.05);
+    bottom: calc(var(--offset) * 0.5);
+    width: calc(var(--band-h) * 1.25 * 1143 / 1100 + var(--offset));
+    background:
+      linear-gradient(to bottom, transparent 74%, var(--color-accent) 88%),
+      linear-gradient(var(--color-pop-deep), var(--color-pop-deep)),
+      linear-gradient(var(--color-pop), var(--color-pop)),
+      linear-gradient(var(--color-black), var(--color-black)),
+      url('/images/anti.webp') center / 100% 100%,
+      url('/images/anti.webp') center / 100% 100%;
+    background-blend-mode: normal, screen, multiply, saturation, soft-light, normal;
+    mask: url('/images/anti.webp') center / 100% 100% no-repeat;
+  }
+  @keyframes me-scroll {
+    to { transform: translateX(-50%); }
+  }
+  @media (max-width: 48rem) {
+    .hero--home,
+    .me {
+      --band-h: 17rem;
     }
     .hero--home .display-name {
       font-size: clamp(2.75rem, 13vw, 4rem);
       white-space: normal;
+    }
+    .hero--home :global(.logo-strip) {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .hero--home :global(.logo-strip img) {
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .me-track {
+      animation: none;
     }
   }
 </style>

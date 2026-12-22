@@ -1,0 +1,896 @@
+{
+  ".pages.yml": {
+    "mtime": 1796418005.657791,
+    "seen": 1797933309.6546977,
+    "ast_hash": "e4ef32a17a4665e7eb5c8800a71ec815",
+    "semantic_hash": ""
+  },
+  "astro.config.mjs": {
+    "mtime": 1797619195.4329998,
+    "seen": 1797933309.654704,
+    "ast_hash": "d1d3d84dc4ce9357743e0ad4363b92b7",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797619195.4360063,
+    "seen": 1797933309.6547067,
+    "ast_hash": "297f2b28199bf18c695c70a1d02134e7",
+    "semantic_hash": ""
+  },
+  "scripts/pages.mjs": {
+    "mtime": 1797619195.4389975,
+    "seen": 1797933309.654708,
+    "ast_hash": "a1ed85841c246a1eb5d324e966bf413f",
+    "semantic_hash": ""
+  },
+  "src/components/ComingSoon.astro": {
+    "mtime": 1796833954.1340194,
+    "seen": 1797933309.654709,
+    "ast_hash": "60a4648f701d851b4644a4f6492c66bd",
+    "semantic_hash": ""
+  },
+  "src/components/Mark.astro": {
+    "mtime": 1796556813.1348886,
+    "seen": 1797933309.65471,
+    "ast_hash": "dc373542370f31c6b63b76509573c00b",
+    "semantic_hash": ""
+  },
+  "src/components/Shipped.astro": {
+    "mtime": 1796397735.7466745,
+    "seen": 1797933309.654711,
+    "ast_hash": "3ed03822a6e5783f88ac20a6c0101395",
+    "semantic_hash": ""
+  },
+  "src/content.config.ts": {
+    "mtime": 1797691552.311201,
+    "seen": 1797933309.654712,
+    "ast_hash": "21bfa0ea50b6f5a888d90e3fb5240bfd",
+    "semantic_hash": ""
+  },
+  "src/data/flags.ts": {
+    "mtime": 1797722048.98276,
+    "seen": 1797933309.6547132,
+    "ast_hash": "b15d66e223b3af2ba86a9270ceb35946",
+    "semantic_hash": ""
+  },
+  "src/data/mark.ts": {
+    "mtime": 1796556813.1948874,
+    "seen": 1797933309.6547139,
+    "ast_hash": "7b85eefc02bc4efcd8970d91959cf0bd",
+    "semantic_hash": ""
+  },
+  "src/data/site.json": {
+    "mtime": 1797599983.8471014,
+    "seen": 1797933309.6547148,
+    "ast_hash": "0914f216adef1e2f0b333c6753716747",
+    "semantic_hash": ""
+  },
+  "src/data/snippets.ts": {
+    "mtime": 1797599983.8471014,
+    "seen": 1797933309.654716,
+    "ast_hash": "c1c2b93487abb25eeefe40959afab6cf",
+    "semantic_hash": ""
+  },
+  "src/layouts/Base.astro": {
+    "mtime": 1797689015.8156817,
+    "seen": 1797933309.6547167,
+    "ast_hash": "ab66fbb2b6f56cd4576daf65cbe0b8a1",
+    "semantic_hash": ""
+  },
+  "src/lib/contact.ts": {
+    "mtime": 1796846074.8946931,
+    "seen": 1797933309.6547174,
+    "ast_hash": "e31a9d16b84d153f8a886abcf69d6740",
+    "semantic_hash": ""
+  },
+  "src/lib/format.ts": {
+    "mtime": 1797691552.3181927,
+    "seen": 1797933309.6547182,
+    "ast_hash": "68ac0fca783071bd00c92fcaab5e181c",
+    "semantic_hash": ""
+  },
+  "src/lib/media.ts": {
+    "mtime": 1797691552.319178,
+    "seen": 1797933309.654719,
+    "ast_hash": "e32d0845783750d815f681b2100ecce2",
+    "semantic_hash": ""
+  },
+  "src/pages/404.astro": {
+    "mtime": 1796400574.9797533,
+    "seen": 1797933309.65472,
+    "ast_hash": "30148daa20f7fca03a68f90b911d7a78",
+    "semantic_hash": ""
+  },
+  "src/pages/index.astro": {
+    "mtime": 1797693163.8737752,
+    "seen": 1797933309.654721,
+    "ast_hash": "67fc09b94c784b23fac64a2077d2b5c9",
+    "semantic_hash": ""
+  },
+  "src/pages/locked.astro": {
+    "mtime": 1797689015.914205,
+    "seen": 1797933309.6547217,
+    "ast_hash": "ad371ca981b720a42bf045c9667a84a3",
+    "semantic_hash": ""
+  },
+  "src/pages/projects/[id].astro": {
+    "mtime": 1797691552.3201773,
+    "seen": 1797933309.654723,
+    "ast_hash": "486477908887708335c4cc53225d73b7",
+    "semantic_hash": ""
+  },
+  "src/styles/base.css": {
+    "mtime": 1796399964.1658387,
+    "seen": 1797933309.6547236,
+    "ast_hash": "49ab57c387ef3ddd167d3510379fcd21",
+    "semantic_hash": ""
+  },
+  "src/styles/global.css": {
+    "mtime": 1797691552.321176,
+    "seen": 1797933309.6547246,
+    "ast_hash": "f7414dd82c7aa857980e4938bac3acab",
+    "semantic_hash": ""
+  },
+  "src/styles/tokens.css": {
+    "mtime": 1797689015.6645372,
+    "seen": 1797933309.6547258,
+    "ast_hash": "ff83f282a12228e5b623e65c4b00d20f",
+    "semantic_hash": ""
+  },
+  "worker/index.ts": {
+    "mtime": 1797606348.7669683,
+    "seen": 1797933309.654727,
+    "ast_hash": "150d409a8fd0395f036343eb443f6971",
+    "semantic_hash": ""
+  },
+  "Pages/README.txt": {
+    "mtime": 1797619195.4310012,
+    "seen": 1797933309.6547277,
+    "ast_hash": "8edf77bb45663c9ede427bff62cce55a",
+    "semantic_hash": ""
+  },
+  "Pages/_Example/page.txt": {
+    "mtime": 1797604962.6145015,
+    "seen": 1797933309.6547287,
+    "ast_hash": "8255d21eec32229cd20a5708d32bb175",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797719049.6332054,
+    "seen": 1797933309.6547298,
+    "ast_hash": "ba53f26f54a7645ed3803bac19a295aa",
+    "semantic_hash": ""
+  },
+  "src/content/projects/ai-plugins-for-unity.md": {
+    "mtime": 1797691552.3121772,
+    "seen": 1797933309.6547306,
+    "ast_hash": "5e76e7791a73ca27a05d7cdfa0a685d7",
+    "semantic_hash": ""
+  },
+  "src/content/projects/conversational-character.md": {
+    "mtime": 1797691552.3121772,
+    "seen": 1797933309.6547315,
+    "ast_hash": "3be936b819a8577f0619490d04a8de72",
+    "semantic_hash": ""
+  },
+  "src/content/projects/desktop-tools.md": {
+    "mtime": 1797719049.6332054,
+    "seen": 1797933309.6547322,
+    "ast_hash": "8f2859a6090a3fe1e80eb155b6ff9e9a",
+    "semantic_hash": ""
+  },
+  "src/content/projects/exercise-gaming.md": {
+    "mtime": 1797691552.3131766,
+    "seen": 1797933309.6547334,
+    "ast_hash": "27c9c3309ed51e4b02e7a49fcccf8186",
+    "semantic_hash": ""
+  },
+  "src/content/projects/sports-broadcasting.md": {
+    "mtime": 1797691552.3141758,
+    "seen": 1797933309.6547341,
+    "ast_hash": "90fa24e84f5ac687cdfc0a75c61db792",
+    "semantic_hash": ""
+  },
+  "src/content/projects/unity-toolkit.md": {
+    "mtime": 1797691552.3141758,
+    "seen": 1797933309.654735,
+    "ast_hash": "c2aa4c125fdd9cd86ad457df6b00af65",
+    "semantic_hash": ""
+  },
+  "src/content/projects/virtual-therapy.md": {
+    "mtime": 1797691552.315176,
+    "seen": 1797933309.6547358,
+    "ast_hash": "b31fa46dcf559852a6ca115be368f5cc",
+    "semantic_hash": ""
+  },
+  "src/content/projects/vocational-training.md": {
+    "mtime": 1797691552.3161764,
+    "seen": 1797933309.654737,
+    "ast_hash": "1ce3047639c43711462463894dba7bd6",
+    "semantic_hash": ""
+  },
+  "public/cv.pdf": {
+    "mtime": 1796837726.6729462,
+    "seen": 1797933309.654738,
+    "ast_hash": "5b009cc5e5b2ca5f80ba4a053aa94b25",
+    "semantic_hash": ""
+  },
+  ".github/icon.png": {
+    "mtime": 1797719049.631204,
+    "seen": 1797933309.6547387,
+    "ast_hash": "c7e514b0700685f4271f09fc830e04c8",
+    "semantic_hash": ""
+  },
+  ".github/social-preview.png": {
+    "mtime": 1797719049.6322055,
+    "seen": 1797933309.6547396,
+    "ast_hash": "9638822e53792324acf17057bb8e2662",
+    "semantic_hash": ""
+  },
+  "brand/ak-mark-r.svg": {
+    "mtime": 1796833954.0235045,
+    "seen": 1797933309.6547406,
+    "ast_hash": "e9cb1d08dcc543d0291f465c2cae29ee",
+    "semantic_hash": ""
+  },
+  "brand/ak-mark.svg": {
+    "mtime": 1796833954.0245047,
+    "seen": 1797933309.6547413,
+    "ast_hash": "9bf8ad07046ce0973ec497104c96195f",
+    "semantic_hash": ""
+  },
+  "public/apple-touch-icon.png": {
+    "mtime": 1796833954.0255046,
+    "seen": 1797933309.6547422,
+    "ast_hash": "fd608a153489ffbcfe0183187713207a",
+    "semantic_hash": ""
+  },
+  "public/favicon-32.png": {
+    "mtime": 1796833954.026505,
+    "seen": 1797933309.6547432,
+    "ast_hash": "bae01bdbab5d4a04df46c37ed8e58dcd",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1797689016.0604925,
+    "seen": 1797933309.6547441,
+    "ast_hash": "1ec1aad3377f1b6983ebdccc43bf0e78",
+    "semantic_hash": ""
+  },
+  "public/hero-poster.jpg": {
+    "mtime": 1796833954.0275044,
+    "seen": 1797933309.654745,
+    "ast_hash": "1809fdd0692957fb1486712f5c94488b",
+    "semantic_hash": ""
+  },
+  "public/images/ai-plugins-banner.webp": {
+    "mtime": 1797691552.2599027,
+    "seen": 1797933309.654746,
+    "ast_hash": "e86d7fcd6a2ab9a4565b923185798e40",
+    "semantic_hash": ""
+  },
+  "public/images/ai-plugins-thumb.webp": {
+    "mtime": 1797691552.2609084,
+    "seen": 1797933309.6547468,
+    "ast_hash": "4094ef8490529e643dbaa2ac76b03e8b",
+    "semantic_hash": ""
+  },
+  "public/images/anti.webp": {
+    "mtime": 1797691552.2609084,
+    "seen": 1797933309.654748,
+    "ast_hash": "0b9df194e8d407de74df0acc272909a1",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/01-metahuman-speaking.webp": {
+    "mtime": 1797691552.2618856,
+    "seen": 1797933309.6547487,
+    "ast_hash": "ed24e3b726a443b4d44c14dd2826c023",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/02-metahuman-listening.webp": {
+    "mtime": 1797691552.2629013,
+    "seen": 1797933309.6547496,
+    "ast_hash": "e028252da4c7b0e30ab7527111f668d3",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/03-metahuman-mid-sentence.webp": {
+    "mtime": 1797691552.267907,
+    "seen": 1797933309.6547503,
+    "ast_hash": "b7425b309dc78f4b140f9d37120b4b43",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/convanova-icon.webp": {
+    "mtime": 1797691552.267907,
+    "seen": 1797933309.6547513,
+    "ast_hash": "71de35daec876bf559c6b85fea6444a2",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/convanova-splash.webp": {
+    "mtime": 1797691552.2688859,
+    "seen": 1797933309.6547523,
+    "ast_hash": "543d0d5e0280c9c73ff1de1fcefb7925",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/metahuman-1.webp": {
+    "mtime": 1797691552.269901,
+    "seen": 1797933309.6547532,
+    "ast_hash": "3e5c991933dee6cbea0c0920548307ee",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/metahuman-2.webp": {
+    "mtime": 1797691552.269901,
+    "seen": 1797933309.6547544,
+    "ast_hash": "29e12a12fbfa962b5512f633e2825a98",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/metahuman-3.webp": {
+    "mtime": 1797691552.2709064,
+    "seen": 1797933309.6547554,
+    "ast_hash": "60d3383d93fc9e2208234691a7306cbc",
+    "semantic_hash": ""
+  },
+  "public/images/conversational-character/_spare/metahuman-4.webp": {
+    "mtime": 1797691552.2709064,
+    "seen": 1797933309.654756,
+    "ast_hash": "c4229af5f8af4d68247419c5f3d967fb",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools-thumb.webp": {
+    "mtime": 1797691552.2718859,
+    "seen": 1797933309.654757,
+    "ast_hash": "3b3cdc46223f06706b074c98dff28baa",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/0.webp": {
+    "mtime": 1797691552.272886,
+    "seen": 1797933309.654758,
+    "ast_hash": "d5367dd4e0673c78ecf2fb8aa81e803d",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/1.webp": {
+    "mtime": 1797691552.272886,
+    "seen": 1797933309.654759,
+    "ast_hash": "afd4733b5180a7b0d7030b734917e688",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/2.webp": {
+    "mtime": 1797691552.273889,
+    "seen": 1797933309.6547596,
+    "ast_hash": "0b48047ac7d4a733c8faa59e9a0c3ad5",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/3.webp": {
+    "mtime": 1797691552.273889,
+    "seen": 1797933309.6547606,
+    "ast_hash": "2cc38b256cae417dc9e216f549c55b29",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/4.webp": {
+    "mtime": 1797691552.2748888,
+    "seen": 1797933309.6547616,
+    "ast_hash": "a51f8e7a0de600bf77227e6ec56c049a",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/5.webp": {
+    "mtime": 1797691552.2748888,
+    "seen": 1797933309.6547625,
+    "ast_hash": "d7e114968404fcc3fab2ee3a3e15222b",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/6.webp": {
+    "mtime": 1797691552.2758899,
+    "seen": 1797933309.6547635,
+    "ast_hash": "21e3fc6b786c45dc3d8355a3af22c01e",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/7.webp": {
+    "mtime": 1797691552.2758899,
+    "seen": 1797933309.6547642,
+    "ast_hash": "42a3bd4855293c73f89fa84dd3306aa9",
+    "semantic_hash": ""
+  },
+  "public/images/desktop-tools/8.png": {
+    "mtime": 1797804016.4100864,
+    "seen": 1797933309.6547654,
+    "ast_hash": "f18d80045bfb7eff3e3a575798026a37",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/01-mixed-reality-match.webp": {
+    "mtime": 1797691552.2768893,
+    "seen": 1797933309.654766,
+    "ast_hash": "8ead62fd30ac53a3f16fe62c2b0e2e25",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/02-exerbeast-fight.webp": {
+    "mtime": 1797691552.2778907,
+    "seen": 1797933309.6547668,
+    "ast_hash": "5ff9857330d4b0547119e9e057d43f5d",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/03-arena-floor.webp": {
+    "mtime": 1797691552.2788887,
+    "seen": 1797933309.654768,
+    "ast_hash": "aea88b6d0eb4ddc89e61b68daf0cf4a3",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/04-captury-calibration.webp": {
+    "mtime": 1797691552.2799082,
+    "seen": 1797933309.654769,
+    "ast_hash": "5b5654e10ed730cc503e309863c02484",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/05-exerbeast-arena.webp": {
+    "mtime": 1797691552.28089,
+    "seen": 1797933309.65477,
+    "ast_hash": "d832cdb0b5c5685f2c6db48e1d5b8849",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/06-laser-dodge.webp": {
+    "mtime": 1797691552.2818904,
+    "seen": 1797933309.6547709,
+    "ast_hash": "539944c422f51279d1814087fdfc1b51",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/07-player-in-arena.webp": {
+    "mtime": 1797691552.2818904,
+    "seen": 1797933309.6547723,
+    "ast_hash": "a4b70a2edca159c57d721dcd8ac2289f",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/08-exerbeast-platforms.webp": {
+    "mtime": 1797691552.282889,
+    "seen": 1797933309.654773,
+    "ast_hash": "396d0ab38f6b785a320be0f01a6ac225",
+    "semantic_hash": ""
+  },
+  "public/images/exercise-gaming/09-block-wall.webp": {
+    "mtime": 1797691552.2838886,
+    "seen": 1797933309.654774,
+    "ast_hash": "e762011f83e4f0490f3b29aebaabe0b5",
+    "semantic_hash": ""
+  },
+  "public/images/icons/DailyCarry.webp": {
+    "mtime": 1797691552.2848892,
+    "seen": 1797933309.6547747,
+    "ast_hash": "dd7f2581bb5b31571064674fc737d2c3",
+    "semantic_hash": ""
+  },
+  "public/images/icons/HitchHunt.webp": {
+    "mtime": 1797691552.2848892,
+    "seen": 1797933309.654776,
+    "ast_hash": "e83e63fe9a66a6dc011c78602fd3ea63",
+    "semantic_hash": ""
+  },
+  "public/images/icons/Incrementalist.webp": {
+    "mtime": 1797691552.2848892,
+    "seen": 1797933309.6547768,
+    "ast_hash": "dd2290b316445b40c7092ac623904321",
+    "semantic_hash": ""
+  },
+  "public/images/icons/JuicePack.webp": {
+    "mtime": 1797691552.285889,
+    "seen": 1797933309.6547778,
+    "ast_hash": "d91f65d5d60b620b1f20e6c216440e7c",
+    "semantic_hash": ""
+  },
+  "public/images/icons/LaunchWick.webp": {
+    "mtime": 1797691552.285889,
+    "seen": 1797933309.654779,
+    "ast_hash": "80984199a73307e533bcfbba660cdacb",
+    "semantic_hash": ""
+  },
+  "public/images/icons/LudoGrade.webp": {
+    "mtime": 1797691552.285889,
+    "seen": 1797933309.6547797,
+    "ast_hash": "3adf76327845f1270e966c74192c4a56",
+    "semantic_hash": ""
+  },
+  "public/images/icons/MasonMark.webp": {
+    "mtime": 1797691552.2868893,
+    "seen": 1797933309.6547806,
+    "ast_hash": "8a533773b6bf6901619f8e001463c067",
+    "semantic_hash": ""
+  },
+  "public/images/icons/OpusGrade.webp": {
+    "mtime": 1797691552.2868893,
+    "seen": 1797933309.6547816,
+    "ast_hash": "3d82c972fe69043b11ed09010cc15547",
+    "semantic_hash": ""
+  },
+  "public/images/icons/RibbonFeed.webp": {
+    "mtime": 1797691552.2868893,
+    "seen": 1797933309.6547828,
+    "ast_hash": "a02bbc402d89b4415936a7c088835200",
+    "semantic_hash": ""
+  },
+  "public/images/icons/Rogueliter.webp": {
+    "mtime": 1797691552.2868893,
+    "seen": 1797933309.6547837,
+    "ast_hash": "bbf0afced09f70bdc767fb20de550e45",
+    "semantic_hash": ""
+  },
+  "public/images/icons/SteadyHead.webp": {
+    "mtime": 1797691552.2868893,
+    "seen": 1797933309.6547844,
+    "ast_hash": "2e7db28ddc7cf31fcbd3da33a428a544",
+    "semantic_hash": ""
+  },
+  "public/images/icons/Vivarist.webp": {
+    "mtime": 1797691552.288392,
+    "seen": 1797933309.6547863,
+    "ast_hash": "bdcfea4207cba77cd36bbd7a212f4385",
+    "semantic_hash": ""
+  },
+  "public/images/icons/WaterCrack.webp": {
+    "mtime": 1797691552.288392,
+    "seen": 1797933309.6547878,
+    "ast_hash": "27aa30e8f2837e6ae463585d5638ec3c",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/01-commentator-in-vr.webp": {
+    "mtime": 1797691552.2892206,
+    "seen": 1797933309.654789,
+    "ast_hash": "ab012ff4f508d9f8d9271b87b49e931c",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/02-broadcast-control-room.webp": {
+    "mtime": 1797691552.2897234,
+    "seen": 1797933309.6547902,
+    "ast_hash": "d0a8cdee139e10b53fac6dcea3f1656e",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/03-simpsons-presenters.webp": {
+    "mtime": 1797691552.2907426,
+    "seen": 1797933309.654791,
+    "ast_hash": "2cebe753285f9cefac76142af3021f21",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/04-big-city-greens-players.webp": {
+    "mtime": 1797691552.2907426,
+    "seen": 1797933309.6547923,
+    "ast_hash": "018408bd3e42979e597534977d410f16",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/05-commentator-on-set.webp": {
+    "mtime": 1797691552.2917273,
+    "seen": 1797933309.6547933,
+    "ast_hash": "4cf5a795c1404e1266c8699f415e6e13",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/06-simpsons-skatepark.webp": {
+    "mtime": 1797691552.2917273,
+    "seen": 1797933309.654794,
+    "ast_hash": "2d7a2e185c79917ba24919f13b52fc9e",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/07-goal-replay.webp": {
+    "mtime": 1797691552.2927263,
+    "seen": 1797933309.6547952,
+    "ast_hash": "03bd083ecb45cb75dbcc32632b9f1b64",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/08-multiversus-nhl.webp": {
+    "mtime": 1797691552.2927263,
+    "seen": 1797933309.6547964,
+    "ast_hash": "538f4abdac5be4c98813986769fda461",
+    "semantic_hash": ""
+  },
+  "public/images/sports-broadcasting/09-commentary-booth.webp": {
+    "mtime": 1797691552.2937262,
+    "seen": 1797933309.654797,
+    "ast_hash": "33cad7534ddb0f9b1a8815c8a148d549",
+    "semantic_hash": ""
+  },
+  "public/images/toolkit-banner.webp": {
+    "mtime": 1797691552.2947433,
+    "seen": 1797933309.654798,
+    "ast_hash": "3694ecad8a24cfbae9fcb1d4eead8555",
+    "semantic_hash": ""
+  },
+  "public/images/toolkit-thumb.webp": {
+    "mtime": 1797691552.2957506,
+    "seen": 1797933309.6547987,
+    "ast_hash": "8392d46ed9b6f7ec4c5c23a20fdaa7ba",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/01-painting-snowman.webp": {
+    "mtime": 1797691552.2957506,
+    "seen": 1797933309.6548,
+    "ast_hash": "82ce5579b3cfc21e212cbf7f2cd55e48",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/02-floating-platforms.webp": {
+    "mtime": 1797691552.2967336,
+    "seen": 1797933309.654801,
+    "ast_hash": "dead3f9826db14a2f0c6ca07bd5056e7",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/03-drawing-in-the-air.webp": {
+    "mtime": 1797691552.2977302,
+    "seen": 1797933309.6548018,
+    "ast_hash": "d2ac95727efe355043e359fd938bda91",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/04-painting-together.webp": {
+    "mtime": 1797691552.2977302,
+    "seen": 1797933309.6548028,
+    "ast_hash": "98c68dbd290cb16a77a489adf74152d0",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/05-basketball-court.webp": {
+    "mtime": 1797691552.2987273,
+    "seen": 1797933309.6548038,
+    "ast_hash": "c86b1b37d78e8ac42b8e00d7340bdf9d",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/06-platforms-over-the-house.webp": {
+    "mtime": 1797691552.2987273,
+    "seen": 1797933309.6548045,
+    "ast_hash": "07c3993670e9ba9bc0e86700d05edf9d",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/07-buiten-samen.webp": {
+    "mtime": 1797691552.3002331,
+    "seen": 1797933309.6548054,
+    "ast_hash": "c00711a48712d0687759e1433b378b66",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/08-binnen-groepsruimte.webp": {
+    "mtime": 1797691552.3002331,
+    "seen": 1797933309.6548066,
+    "ast_hash": "b3d7c3fbf1c45eb90a69714f9c82c156",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/09-binnen-materialen.webp": {
+    "mtime": 1797691552.3002331,
+    "seen": 1797933309.6548073,
+    "ast_hash": "c8c1c46b6a48947663658d33baeedf4d",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/10-binnen-samen-oefenen.webp": {
+    "mtime": 1797691552.3012364,
+    "seen": 1797933309.6548083,
+    "ast_hash": "380f71a60dee8a4c65ad07f7d9771161",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/11-buiten-oefenruimte.webp": {
+    "mtime": 1797691552.3016417,
+    "seen": 1797933309.654809,
+    "ast_hash": "30516fa3b820bad44fcc2845c1aa58d9",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/12-rooftop-platforms.webp": {
+    "mtime": 1797691552.3021438,
+    "seen": 1797933309.6548102,
+    "ast_hash": "e038a3b9a67e5130505834a27c8172a8",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/13-group-ball-game.webp": {
+    "mtime": 1797691552.3021438,
+    "seen": 1797933309.654811,
+    "ast_hash": "ce0dceaae600612e7cb6747f78d203eb",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/14-garden-materials.webp": {
+    "mtime": 1797691552.303164,
+    "seen": 1797933309.6548116,
+    "ast_hash": "9a873e8e915237ef49fb4a79618d315c",
+    "semantic_hash": ""
+  },
+  "public/images/virtual-therapy/15-indoor-activities.webp": {
+    "mtime": 1797691552.303164,
+    "seen": 1797933309.6548126,
+    "ast_hash": "f675bcb59fc3245499c6abcda3d659c8",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/01-vr-safety-forklift.webp": {
+    "mtime": 1797691552.305147,
+    "seen": 1797933309.6548135,
+    "ast_hash": "6a3ac95fa71130869c5dc988c6428ec7",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/02-enercon-nacelle.webp": {
+    "mtime": 1797691552.305147,
+    "seen": 1797933309.6548145,
+    "ast_hash": "355c1bb8f9f43d815183145cd2cdca39",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/03-dry-ice-blasting.webp": {
+    "mtime": 1797691552.3061557,
+    "seen": 1797933309.6548152,
+    "ast_hash": "ad5b336147a03227c9e3f8dcb43107e1",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/04-ar-hazard-map.webp": {
+    "mtime": 1797691552.3061557,
+    "seen": 1797933309.6548162,
+    "ast_hash": "98d2505ff30fa8947afd1fa0aa17e5a9",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/05-vr-safety-fire.webp": {
+    "mtime": 1797691552.3071463,
+    "seen": 1797933309.6548173,
+    "ast_hash": "2581dcb470da90e85204c4dd3ea8a864",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/06-vr-safety-briefing.webp": {
+    "mtime": 1797691552.3081462,
+    "seen": 1797933309.654818,
+    "ast_hash": "032c3cfbbdb0661485b32101dc2e5ffc",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/07-enercon-tools.webp": {
+    "mtime": 1797691552.3091676,
+    "seen": 1797933309.654819,
+    "ast_hash": "dc7ec342c85ab5104edae7c816990bc3",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/08-sign-recognition.webp": {
+    "mtime": 1797691552.3091676,
+    "seen": 1797933309.6548197,
+    "ast_hash": "cd6095ebb1156a83f341b4ef038aa39e",
+    "semantic_hash": ""
+  },
+  "public/images/vocational-training/09-vr-safety-extinguisher.webp": {
+    "mtime": 1797691552.3101766,
+    "seen": 1797933309.654821,
+    "ast_hash": "b7b8c00f012569e3d500197a5de9f87a",
+    "semantic_hash": ""
+  },
+  "public/logos/ak.svg": {
+    "mtime": 1796833954.0545046,
+    "seen": 1797933309.6548216,
+    "ast_hash": "a66e555d6642d4338c757ef2370caf87",
+    "semantic_hash": ""
+  },
+  "public/logos/beyond-sports.png": {
+    "mtime": 1796833954.0555046,
+    "seen": 1797933309.6548226,
+    "ast_hash": "91129ac55e417112a3eb6736d0caca95",
+    "semantic_hash": ""
+  },
+  "public/logos/disney-plus.png": {
+    "mtime": 1796833954.056505,
+    "seen": 1797933309.6548238,
+    "ast_hash": "47d3db58da57576681159838574c1a4f",
+    "semantic_hash": ""
+  },
+  "public/logos/enercon.png": {
+    "mtime": 1796833954.056505,
+    "seen": 1797933309.6548245,
+    "ast_hash": "dad81cfdace6fbd3f29dcb8682c9bc24",
+    "semantic_hash": ""
+  },
+  "public/logos/espn.png": {
+    "mtime": 1796833954.0575051,
+    "seen": 1797933309.6548252,
+    "ast_hash": "116fcb0167d439b04e600bce11667152",
+    "semantic_hash": ""
+  },
+  "public/logos/gasunie.png": {
+    "mtime": 1796833954.0575051,
+    "seen": 1797933309.6548262,
+    "ast_hash": "8b968278ef86ba468401a03fb7d0cb3b",
+    "semantic_hash": ""
+  },
+  "public/logos/han.png": {
+    "mtime": 1796833954.0585046,
+    "seen": 1797933309.654827,
+    "ast_hash": "4237b70f2d04c3abd8388463a89e609a",
+    "semantic_hash": ""
+  },
+  "public/logos/pwxr.png": {
+    "mtime": 1796833954.059505,
+    "seen": 1797933309.6548278,
+    "ast_hash": "176173a6e8398d297c99fe9996ceaa14",
+    "semantic_hash": ""
+  },
+  "public/logos/stark.png": {
+    "mtime": 1796833954.059505,
+    "seen": 1797933309.6548288,
+    "ast_hash": "9886239c12c0ff113164b3699f1b2071",
+    "semantic_hash": ""
+  },
+  "public/logos/stork.png": {
+    "mtime": 1796833954.0605044,
+    "seen": 1797933309.6548297,
+    "ast_hash": "3aaa6adf43129690bf4f6b99487d8739",
+    "semantic_hash": ""
+  },
+  "public/logos/thenxtfit.png": {
+    "mtime": 1796833954.0605044,
+    "seen": 1797933309.6548307,
+    "ast_hash": "31bd6ea3e540b481c124e4c35fe76dfb",
+    "semantic_hash": ""
+  },
+  "public/logos/tnt-sports.png": {
+    "mtime": 1796833954.0605044,
+    "seen": 1797933309.6548316,
+    "ast_hash": "dce227832dedad8ecddcfe95a87bfbff",
+    "semantic_hash": ""
+  },
+  "public/og.png": {
+    "mtime": 1796833954.0615046,
+    "seen": 1797933309.6548324,
+    "ast_hash": "a1b652109d7b61865b5949ae41a63795",
+    "semantic_hash": ""
+  },
+  "public/video/conversational-character.jpg": {
+    "mtime": 1796833954.0625048,
+    "seen": 1797933309.6548333,
+    "ast_hash": "1233de645f9bb0d4d812af482bc79687",
+    "semantic_hash": ""
+  },
+  "public/video/exercise-gaming.jpg": {
+    "mtime": 1796833954.0745058,
+    "seen": 1797933309.6548345,
+    "ast_hash": "3203cf85dcb7e748ef28f9937161d3bc",
+    "semantic_hash": ""
+  },
+  "public/video/sports-broadcasting.jpg": {
+    "mtime": 1796833954.0935037,
+    "seen": 1797933309.6548355,
+    "ast_hash": "cad7120b3cb132f9ea972f1414209a59",
+    "semantic_hash": ""
+  },
+  "public/video/virtual-therapy.jpg": {
+    "mtime": 1796833954.107508,
+    "seen": 1797933309.6548362,
+    "ast_hash": "e726c7e7a06acaafe36dbb41d6f332b5",
+    "semantic_hash": ""
+  },
+  "public/video/vocational-training.jpg": {
+    "mtime": 1796833954.1210191,
+    "seen": 1797933309.6548371,
+    "ast_hash": "5c25ffd6bbdcf1717862c191d35b7ad7",
+    "semantic_hash": ""
+  },
+  "public/hero.mp4": {
+    "mtime": 1796833954.0465057,
+    "seen": 1797933309.654838,
+    "ast_hash": "6b351635dabdb83fe6eb746720288cd0",
+    "semantic_hash": ""
+  },
+  "public/hero.webm": {
+    "mtime": 1796759049.126956,
+    "seen": 1797933309.654839,
+    "ast_hash": "1bb95fd6563c0e4b92b93bdc7f6b624f",
+    "semantic_hash": ""
+  },
+  "public/video/conversational-character.mp4": {
+    "mtime": 1796833954.0725045,
+    "seen": 1797933309.6548398,
+    "ast_hash": "22d84c35c1ed4b4d5568b4dc1524e8b0",
+    "semantic_hash": ""
+  },
+  "public/video/exercise-gaming.mp4": {
+    "mtime": 1796833954.0915034,
+    "seen": 1797933309.654841,
+    "ast_hash": "c5b95d15e69e618a551dad45b4eb2ded",
+    "semantic_hash": ""
+  },
+  "public/video/sports-broadcasting.mp4": {
+    "mtime": 1796833954.1065094,
+    "seen": 1797933309.6548417,
+    "ast_hash": "8a8ba1fe9a84967f1bc9894b16c2e5c3",
+    "semantic_hash": ""
+  },
+  "public/video/virtual-therapy.mp4": {
+    "mtime": 1796833954.1200194,
+    "seen": 1797933309.6548426,
+    "ast_hash": "92c01dfbb50351c6f7e1d934fe39917d",
+    "semantic_hash": ""
+  },
+  "public/video/vocational-training.mp4": {
+    "mtime": 1796833954.133019,
+    "seen": 1797933309.6548433,
+    "ast_hash": "2d4d89a3dcbaa60656cf92e7f0eedf66",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797805315.129208,
+    "seen": 1797933309.6548445,
+    "ast_hash": "7735ee5c181d4625e51dfeb82573664e",
+    "semantic_hash": ""
+  }
+}

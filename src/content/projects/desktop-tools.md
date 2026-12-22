@@ -23,12 +23,12 @@ stack:
   - RSS and Atom
 highlights:
   - name: "LaunchWick"
-    role: "Project panel, v0.3.6"
+    role: "Project panel, v0.3.8"
     challenge: "Shipping a dozen projects meant a folder of bats and a File Explorer window I kept going in and out of."
     solution: "One small panel that sorts every project folder by what it is, a suite, website, game, app or web app, and gives each kind its buttons: open in Unity or Unreal, commit, discard, publish, set site access and deploy. A dot turns amber when a repo has work that is not pushed yet."
     impact: "Every project I ship goes out from it, and it installs itself for anyone, with no admin rights needed."
   - name: "RibbonFeed"
-    role: "News ribbon, v0.2.2"
+    role: "News ribbon, v0.2.4"
     challenge: "Keeping up with the news meant leaving my work for a browser tab."
     solution: "A slim ribbon docked to the top or bottom of the screen that scrolls headlines from any RSS or Atom feed, deals the feeds out in turn so one busy feed never hides the rest, and keeps maximised windows clear of it."
     impact: "Four standard feeds plus your own, five text sizes and seven themes, in one 90 KB exe."

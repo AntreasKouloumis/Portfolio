@@ -15,11 +15,14 @@
   --color-accent-hover: #6fe0d6;
   --color-accent-deep: #226b61;
   --color-accent-ink: #062420;
+  --color-pop: #b414ff;
+  --color-pop-deep: #16003a;
   --color-focus: #53d2c7;
   --color-error: #f08a8a;
 
   /* Fonts */
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-poster: 'Kanit', 'Space Grotesk Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --display-weight: 600;
