@@ -1,11 +1,13 @@
 ---
+import Stage from '../components/Stage.astro';
+import Splash from '../components/Splash.astro';
 import Mark from '../components/Mark.astro';
 import { unveiled } from '../data/flags';
 import { mailto, whatsapp, references } from '../lib/contact';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/kanit/latin-900-italic.css';
+import '@fontsource/kanit/latin-700-italic.css';
 import '../styles/global.css';
 import site from '../data/site.json';
 
@@ -43,6 +45,7 @@ const ogImage = new URL(image ?? '/og.png', Astro.site);
     <meta name="twitter:card" content={unveiled ? 'summary_large_image' : 'summary'} />
   </head>
   <body>
+    <Splash />
     <>
         <Mark />
         <main>
@@ -51,16 +54,18 @@ const ogImage = new URL(image ?? '/og.png', Astro.site);
 
         <footer class="site-footer" id="contact">
           <div class="container">
-            <p class="footer-label">Contact</p>
-            <p class="footer-lead">Open to senior Unity and XR developer roles.</p>
+            <div>
+            <p class="footer-lead">{site.footerHeading}</p>
             <ul class="footer-links">
               <li><a href={mailto}>{site.email}</a></li>
-              <li><a href={`tel:${site.phone}`}>+31 6 14201421</a></li>
-              <li><a href={whatsapp}>WhatsApp</a></li>
+              {site.phone && <li><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></li>}
+              {site.whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}
               {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
               <li><a href={references}>References</a></li>
             </ul>
-            <p class="footer-place">{site.name}, {site.location}. {site.workAuth}.</p>
+            <p class="footer-place">{site.name}, {site.location}.{site.workAuth && ` ${site.workAuth}.`}</p>
+            </div>
+            <Stage kind="headset" />
           </div>
         </footer>
       </>
@@ -225,6 +230,24 @@ const ogImage = new URL(image ?? '/og.png', Astro.site);
         counters.forEach((el) => {
           el.textContent = el.dataset.from ?? '0';
           seen.observe(el);
+        });
+      }
+
+      // The strip of light crosses pictures and panels once as they scroll into view
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const lit = new IntersectionObserver((entries) => {
+          entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            lit.unobserve(target);
+            target.classList.add('is-lit');
+          });
+        }, { threshold: 0.6 });
+        // Once it has played, or a hover took over, it is taken off. Otherwise it would play again when the pointer leaves
+        const done = (e: Event) => { if ((e as AnimationEvent).animationName === 'shine-in') (e.currentTarget as Element).classList.remove('is-lit'); };
+        document.querySelectorAll('.shine').forEach((el) => {
+          lit.observe(el);
+          el.addEventListener('animationend', done);
+          el.addEventListener('animationcancel', done);
         });
       }
 

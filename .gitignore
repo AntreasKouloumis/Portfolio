@@ -8,3 +8,5 @@ dist/
 src/content/projects/pages/
 public/images/pages/
 public/downloads/pages/
+# built by Admin/build.bat
+Admin/*.exe

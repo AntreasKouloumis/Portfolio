@@ -1,0 +1,123 @@
+---
+import { markPaths, markViewBox } from '../data/mark';
+---
+
+{/* The mark in the dark with a sweep of light: the long version opens the first visit to the home
+    page, a short one covers every page change. Never with reduced motion */}
+<script is:inline>
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const seen = sessionStorage.getItem('intro');
+      sessionStorage.setItem('intro', '1');
+      const [entry] = performance.getEntriesByType('navigation');
+      if (!seen && !location.hash && location.pathname === '/') document.documentElement.classList.add('has-intro');
+      else if (!entry || entry.type !== 'reload') document.documentElement.classList.add('has-cut');
+    }
+  } catch {}
+</script>
+<div class="splash" aria-hidden="true">
+  <svg class="splash-mark" viewBox={markViewBox}>
+    <defs>
+      <clipPath id="splash-clip">{markPaths.map((d) => <path d={d} />)}</clipPath>
+      <linearGradient id="splash-light" x1="0" y1="0.3" x2="1" y2="0.7">
+        <stop class="splash-clear" offset="0.1" />
+        <stop class="splash-teal" offset="0.35" />
+        <stop class="splash-white" offset="0.5" />
+        <stop class="splash-pop" offset="0.65" />
+        <stop class="splash-clear" offset="0.9" />
+      </linearGradient>
+    </defs>
+    <g clip-path="url(#splash-clip)">
+      <rect class="splash-base" x="40" y="30" width="120" height="140" />
+      <rect class="splash-sweep" x="40" y="30" width="120" height="140" fill="url(#splash-light)" />
+    </g>
+  </svg>
+</div>
+
+<script>
+  // Cover the page before leaving it. The next page opens under the same cover
+  const root = document.documentElement;
+  const COVER = 220;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+      if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin) return;
+      const samePage = link.pathname === location.pathname && link.search === location.search;
+      if (samePage || /\.\w+$/.test(link.pathname)) return; // jumps within the page, and files
+      e.preventDefault();
+      root.classList.remove('has-intro', 'has-cut');
+      root.classList.add('is-leaving');
+      setTimeout(() => { location.href = link.href; }, COVER);
+      setTimeout(() => root.classList.remove('is-leaving'), 8000); // the page never stays covered
+    });
+    // Back and forward can restore a page as it was left: lift the cover
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      root.classList.remove('is-leaving', 'has-intro', 'has-cut');
+      void root.offsetWidth; // restarts the animation
+      root.classList.add('has-cut');
+    });
+  }
+</script>
+
+<style>
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    place-items: center;
+    background: var(--color-paper);
+    pointer-events: none;
+  }
+  .splash-mark {
+    height: clamp(5rem, 16svh, 9rem);
+    width: auto;
+  }
+  .splash-base { fill: color-mix(in oklab, var(--color-muted) 32%, var(--color-paper)); }
+  .splash-clear { stop-color: var(--color-white); stop-opacity: 0; }
+  .splash-teal { stop-color: var(--color-accent); }
+  .splash-white { stop-color: var(--color-white); }
+  .splash-pop { stop-color: var(--color-pop); }
+  .splash-sweep { transform: translateX(-120px); }
+
+  :global(.has-intro) .splash {
+    display: grid;
+    animation: splash-out 900ms 1500ms var(--ease-out) both;
+  }
+  :global(.has-intro) .splash-mark {
+    animation: splash-mark 2400ms var(--ease-out) both;
+  }
+  :global(.has-intro) .splash-sweep {
+    animation: splash-sweep 1500ms 200ms ease-in-out both;
+  }
+
+  :global(.has-cut) .splash {
+    display: grid;
+    animation: splash-out 400ms 750ms var(--ease-out) both;
+  }
+  :global(.has-cut) .splash-sweep {
+    animation: splash-sweep 800ms 50ms ease-in-out both;
+  }
+
+  :global(.is-leaving) .splash {
+    display: grid;
+    animation: splash-in 200ms var(--ease-out) both;
+  }
+
+  @keyframes splash-in {
+    from { opacity: 0; }
+  }
+  @keyframes splash-out {
+    to { opacity: 0; visibility: hidden; }
+  }
+  @keyframes splash-mark {
+    from { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+    40% { opacity: 1; filter: blur(0); }
+    to { transform: scale(1.06); }
+  }
+  @keyframes splash-sweep {
+    to { transform: translateX(120px); }
+  }
+</style>

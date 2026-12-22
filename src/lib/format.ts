@@ -18,10 +18,10 @@ export function byRecency<T extends { data: { start: string; end?: string } }>(a
   return (b.data.end ? 0 : 1) - (a.data.end ? 0 : 1) || b.data.start.localeCompare(a.data.start);
 }
 
-/** Work list order: dated work newest first, then the ids in site.json pinnedLast, in that order */
+/** Work list order: dated work newest first, then the ids in site.json projectOrder, in that order (Portfolio Admin lists every project there) */
 export function byListOrder<T extends { id: string; data: { start: string; end?: string } }>(a: T, b: T) {
-  const pa = site.pinnedLast.indexOf(a.id);
-  const pb = site.pinnedLast.indexOf(b.id);
+  const pa = site.projectOrder.indexOf(a.id);
+  const pb = site.projectOrder.indexOf(b.id);
   return pa - pb || (pa === -1 ? byRecency(a, b) : 0);
 }
 

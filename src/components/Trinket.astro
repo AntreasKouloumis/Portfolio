@@ -1,0 +1,32 @@
+---
+// Marks where a small 3D device floats on the page. All of them are drawn by one canvas behind the
+// page, so an anchor needs an empty spot in a section without its own background.
+import type { TrinketKind } from '../lib/stage';
+
+interface Props {
+  kind: TrinketKind;
+  /** size and place, e.g. "width: 8rem; right: 4%; top: 10%" */
+  style?: string;
+  class?: string;
+}
+const { kind, style, class: className } = Astro.props;
+---
+
+<span class:list={['trinket', className]} data-trinket={kind} style={style} aria-hidden="true"></span>
+
+<script>
+  const anchors = [...document.querySelectorAll<HTMLElement>('[data-trinket]')];
+  // Ready before the first scroll: loads as soon as the browser has nothing else to do
+  const start = async () => {
+    try {
+      const { mountTrinkets } = await import('../lib/stage');
+      await mountTrinkets(anchors, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch {
+      // No WebGL: the spots stay empty
+      document.querySelector('.trinkets')?.remove();
+    }
+  };
+  const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
+</script>

@@ -1,0 +1,33 @@
+---
+// A real-time 3D object on a transparent canvas. Decorative: without WebGL the space stays empty.
+import type { TrinketKind } from '../lib/stage';
+
+interface Props {
+  kind: TrinketKind;
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+---
+
+<canvas class:list={['stage', className]} data-stage={kind} aria-hidden="true"></canvas>
+
+<script>
+  import type { TrinketKind } from '../lib/stage';
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // three.js is only fetched when a canvas comes within one screen of the view
+  const near = new IntersectionObserver((entries) => {
+    entries.forEach(async ({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      near.unobserve(target);
+      const canvas = target as HTMLCanvasElement;
+      try {
+        const { mountStage } = await import('../lib/stage');
+        mountStage(canvas, canvas.dataset.stage as TrinketKind, still);
+      } catch {
+        canvas.hidden = true;
+      }
+    });
+  }, { rootMargin: '100% 0px' });
+  document.querySelectorAll('[data-stage]').forEach((c) => near.observe(c));
+</script>

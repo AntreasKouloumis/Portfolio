@@ -20,7 +20,7 @@ const studio = by ? site.employers.find((e) => e.name === by) : undefined;
         <ul class="logo-strip">
           {logos.map((c) => (
             <li title={c.name}>
-              <img src={c.logo} alt={c.name} style={`height: ${c.height}px`} />
+              <img src={c.logo} alt={c.name} style={`--logo-h: ${c.height}`} />
             </li>
           ))}
         </ul>
