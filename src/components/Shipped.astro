@@ -4,13 +4,15 @@ import site from '../data/site.json';
 interface Props {
   names?: string[];
   by?: string;
+  suite?: string; // the suite the project belongs to, shown where the clients would be
+  suiteIcon?: string;
 }
-const { names, by } = Astro.props;
+const { names, by, suite, suiteIcon } = Astro.props;
 const logos = names ? site.credits.filter((c) => names.includes(c.name)) : site.credits;
 const studio = by ? site.employers.find((e) => e.name === by) : undefined;
 ---
 
-{(logos.length > 0 || by) && (
+{(logos.length > 0 || by || suite) && (
   <div class="shipped">
     {logos.length > 0 && (
       <>
@@ -18,11 +20,18 @@ const studio = by ? site.employers.find((e) => e.name === by) : undefined;
         <ul class="logo-strip">
           {logos.map((c) => (
             <li title={c.name}>
-              <img src={c.logo} alt={c.name} style={`height: ${c.height}px`} />
+              <img src={c.logo} alt={c.name} style={`--logo-h: ${c.height}`} />
             </li>
           ))}
         </ul>
       </>
+    )}
+    {suite && (
+      <p class="suite">
+        <span class="shipped-label">Part of</span>
+        {suiteIcon && <img src={suiteIcon} alt="" width="32" height="32" />}
+        <span>{suite}</span>
+      </p>
     )}
     {by && (
       <p class="shipped-by">

@@ -16,6 +16,7 @@ npm run build    # static site in dist/
 
 ## Content
 
+- **Portfolio Admin:** `Admin/build.bat` builds and opens a small Windows app that lists every project with its text, pictures and videos, shows or hides them, changes their order and adds new ones. Its first row holds the texts of the home page and the footer. It writes the files below.
 - **Projects:** copy a file in `src/content/projects/` and edit the frontmatter. The file name becomes the URL.
 - **Site settings:** name, banner sentence, client and studio logos, stats and contact details live in `src/data/site.json`.
 - **Media:** gallery images go in `public/images/`, banner loops in `public/video/` with a `.jpg` of the same name as the poster frame.

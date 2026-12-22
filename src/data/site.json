@@ -48,8 +48,9 @@
   "location": "Amsterdam, Netherlands",
   "workAuth": "EU citizen, no visa sponsorship needed",
   "stack": ["Unity 6", "C#", "Meta Quest", "OpenXR", "Mixed reality", "Multiplayer networking", "Photon PUN", "LiteNetLib", "Full-body tracking", "Captury", "ARCore", "Unreal Engine 5", "MetaHuman"],
+  "scrollWords": ["VR", "AR", "MR", "AI", "MOCAP", "LIVE", "UE5", "C#", "AUTO", "WEB"],
   "email": "contact@antreaskouloumis.com",
-  "phone": "+31614201421",
+  "phone": "+31 6 14201421",
   "whatsapp": "https://wa.me/31614201421",
   "links": [
     {
@@ -76,7 +77,9 @@
   "referencesBody": "Hi Antreas,\n\nWe are considering you for a role and would like to speak with your references.\n\nCompany:\nRole:\nStage of the process:\n\nKind regards,\n",
   "whatsappText": "Hi Antreas, I found your portfolio and would like to talk about a senior Unity / XR developer role.",
   "sentence": "Senior Unity XR developer building multiplayer VR, full-body tracking and live broadcast.",
-  "pinnedLast": ["conversational-character", "unity-toolkit", "ai-plugins-for-unity", "desktop-tools"],
+  "workHeading": "Projects built and shipped, over six years",
+  "footerHeading": "Open to senior Unity and XR developer roles.",
+  "projectOrder": ["conversational-character", "unity-toolkit", "ai-plugins-for-unity", "desktop-tools"],
   "employers": [
     {
       "name": "PWXR",

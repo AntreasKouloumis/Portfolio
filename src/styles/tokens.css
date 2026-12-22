@@ -15,11 +15,15 @@
   --color-accent-hover: #6fe0d6;
   --color-accent-deep: #226b61;
   --color-accent-ink: #062420;
+  --color-white: #ffffff;
+  --color-pop: #b414ff;
+  --color-pop-deep: #16003a;
   --color-focus: #53d2c7;
   --color-error: #f08a8a;
 
   /* Fonts */
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-scroll: 'Kanit', 'Space Grotesk Variable', system-ui, sans-serif; /* the giant scrolling words only */
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --display-weight: 600;
@@ -59,8 +63,11 @@
   --section-gap: 144px;
   --section-gap-l: 176px;
   --radius-card: 4px;
+  --radius-panel: 14px;
   --radius-pill: 999px;
   --rule-hair: 1px;
+  --slant: 4vw; /* rise of every slanted edge, left to right */
+  --slope: -2.29deg; /* the same rise as an angle */
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

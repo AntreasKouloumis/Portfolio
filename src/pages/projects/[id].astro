@@ -6,6 +6,8 @@ import { snippets } from '../../data/snippets';
 import Base from '../../layouts/Base.astro';
 import { period, duration, byListOrder, projectHref, projectStill } from '../../lib/format';
 import { references } from '../../lib/contact';
+import Trinket from '../../components/Trinket.astro';
+import { trinketsFor, spotFor } from '../../lib/trinkets';
 import Shipped from '../../components/Shipped.astro';
 import { galleryFor, publicExists } from '../../lib/media';
 
@@ -19,6 +21,8 @@ const { Content } = await render(project);
 const d = project.data;
 const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(byListOrder);
 const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
+// The 3D elements that suit its stack: beside the overview, the gallery and the case study
+const [device, second, third] = trinketsFor(project);
 const code = snippets[project.id] ?? [];
 const poster = d.heroVideo?.replace(/\.mp4$/, '.jpg');
 const gallery = galleryFor(project);
@@ -40,12 +44,6 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-inner">
       <a class="back" href={`/#${project.id}`}>Back to all work</a>
-      {d.suite && (
-        <p class="suite">
-          {suiteIcon && <img src={suiteIcon} alt="" width="28" height="28" />}
-          Part of {d.suite}
-        </p>
-      )}
       <h1 class="display-name">{d.title}</h1>
       <div class="hero-foot">
         <p class="lead">{d.tagline}</p>
@@ -56,13 +54,16 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
           </div>
         )}
       </div>
-      <Shipped names={d.clients} by={d.company} />
+      <Shipped names={d.clients} by={d.company} suite={d.suite} suiteIcon={suiteIcon} />
     </div>
   </header>
 
   <section class="facts" aria-labelledby="overview-head">
     <div class="container overview-grid">
-      <h2 id="overview-head">Overview</h2>
+      <div class="overview-side">
+        <h2 id="overview-head">Overview</h2>
+        <Trinket kind={device} class="trinket--overview" />
+      </div>
       <div class="prose"><Content /></div>
     </div>
     <div class="container">
@@ -89,11 +90,12 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
   {gallery.length > 0 && (
     <section class="gallery-section" aria-labelledby="gallery-head">
       <div class="container">
+        <Trinket kind={second} class="trinket--aside" style={`${spotFor(project.id + ' gallery')} top: -3.25rem`} />
         <h2 id="gallery-head">Into the world</h2>
         <div class="gallery">
           {gallery.slice(0, 5).map((src, i) => (
             <figure class={i === 0 ? 'gallery-lead' : undefined}>
-              <a href={src} data-zoom aria-label={`Open ${d.title}, view ${i + 1}, larger`}>
+              <a class:list={{ shine: i === 0 }} href={src} data-zoom aria-label={`Open ${d.title}, view ${i + 1}, larger`}>
                 <img src={src} alt={`${d.title}, view ${i + 1}`} loading="lazy" width="1024" height="1024" />
                 {i === 4 && gallery.length > 5 && <span class="gallery-more" aria-hidden="true">+{gallery.length - 5}</span>}
               </a>
@@ -126,8 +128,9 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
     </section>
   )}
 
-  <section class="study" aria-labelledby="study-head">
+  {d.highlights.length > 0 && <section class="study" aria-labelledby="study-head">
     <div class="container">
+      <Trinket kind={gallery.length ? third : second} class="trinket--aside" style={`${spotFor(project.id + ' study')} top: -3.25rem`} />
       <h2 id="study-head">Case study</h2>
       <div class="study-switch" data-switch>
         <div class="study-tabs" role="tablist" aria-label="Case study highlights">
@@ -147,16 +150,17 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
               <dl class="csi">
                 <div><dt>Challenge</dt><dd>{h.challenge}</dd></div>
                 <div><dt>Solution</dt><dd>{h.solution}</dd></div>
-                <div class="impact"><dt>Impact</dt><dd>{h.impact}</dd></div>
+                <div class="impact shine"><dt>Impact</dt><dd>{h.impact}</dd></div>
               </dl>
             </div>
           ))}
         </div>
       </div>
     </div>
-  </section>
+  </section>}
 
   <section class="next" aria-label="Next project">
+    {projectStill(next) && <img class="next-bg" src={projectStill(next)} alt="" loading="lazy" width="1280" height="720" />}
     <div class="container" data-preview>
       <a class="next-link" href={projectHref(next)}>
         <span class="next-text">
@@ -165,7 +169,7 @@ const suiteIcon = d.suite ? icon(d.suite) : undefined;
           <span class="next-tagline">{next.data.tagline}</span>
         </span>
         {projectStill(next) && (
-          <span class="next-still">
+          <span class="next-still shine">
             <img src={projectStill(next)} alt="" loading="lazy" width="1280" height="720" />
             {next.data.heroVideo && (
               <video muted loop playsinline preload="none" poster={projectStill(next)} aria-hidden="true" tabindex="-1">
