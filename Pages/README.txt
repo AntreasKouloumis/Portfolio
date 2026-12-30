@@ -1,9 +1,12 @@
 HOW TO ADD A PAGE
 
-1. Double-click Controls\New Page.bat and type the page name. It copies _Example,
-   opens the new folder and opens page.txt in Notepad. The folder name becomes the address:
+The easy way is Portfolio Admin: open it from LaunchWick and click New project.
+To make a page from a folder instead:
+
+1. Copy the _Example folder and rename the copy to the page name.
+   The folder name becomes the address:
    "Desktop Tools" -> antreaskouloumis.com/projects/desktop-tools
-2. Fill in page.txt. Empty lines are fine. Leave out any line you do not need.
+2. Fill in page.txt, including the Title line. Empty lines are fine. Leave out any line you do not need.
 3. Drop images in the folder:
    banner.png   the big image at the top (without it, the first image is used)
    thumb.png    the image in the project list (without it, the banner is used)

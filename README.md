@@ -26,4 +26,6 @@ npm run build    # static site in dist/
 
 Every push to `main` builds and deploys through Cloudflare (`wrangler.jsonc`). Pull requests get a preview build.
 
-The code is open to read. The project content, footage and logos belong to me and the companies named on the site, so please don't reuse them.
+## License
+
+The code is under the MIT license. It does not cover the project content, footage and logos. The project content, footage and logos belong to me and the companies named on the site, so please don't reuse them.
