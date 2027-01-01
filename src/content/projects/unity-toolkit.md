@@ -30,4 +30,4 @@ highlights:
 
 Two Unity packages for how a game gets built. DailyCarry collects the code I kept rewriting between projects and drops into any project as a git package. MasonMark captures a project's house style as a blueprint, so new projects start from it and drift shows up before it spreads.
 
-Both are part of OpusGrade, with my [Desktop Tools](/projects/desktop-tools), next to my [AI plugins for Unity](/projects/ai-plugins-for-unity). The source is public on GitHub: [DailyCarry](https://github.com/AntreasKouloumis/DailyCarry) and [MasonMark](https://github.com/AntreasKouloumis/MasonMark).
+Both are part of OpusGrade, with [Desk to Pocket](/projects/desktop-tools), my PC and phone apps, next to my [AI plugins for Unity](/projects/ai-plugins-for-unity). The source is public on GitHub: [DailyCarry](https://github.com/AntreasKouloumis/DailyCarry) and [MasonMark](https://github.com/AntreasKouloumis/MasonMark).
