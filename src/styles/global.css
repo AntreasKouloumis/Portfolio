@@ -165,6 +165,15 @@ a:hover {
 .hero-foot .actions {
   justify-content: flex-end;
 }
+/* Three buttons leave too little room beside the subtitle, so they go below it */
+@media (max-width: 80rem) {
+  .hero-foot:has(.actions .btn + .btn + .btn) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-foot:has(.actions .btn + .btn + .btn) .actions {
+    justify-content: flex-start;
+  }
+}
 .shipped {
   display: flex;
   flex-wrap: wrap;
