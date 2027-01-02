@@ -226,7 +226,7 @@ foreach (AssemblyRule rule in blueprint.Assemblies) {
     },
     {
       title: 'Sorting a project by what it is',
-      text: 'LaunchWick looks inside each folder to decide which section it goes in and which buttons it gets. A folder of two or more repos is a suite, a Unity or Unreal project is a game, and an Astro site with a Cloudflare worker is a website.',
+      text: 'LaunchWick looks inside each folder to decide which section it goes in and which buttons it gets. A folder of two or more repos is a suite, a Unity or Unreal project is a game, an Android or .NET project is an app, and an Astro site with a Cloudflare worker is a website.',
       code: `public static string Detect(string folder) {
     if (!Directory.Exists(folder)) return null;
     bool repo = Projects.IsRepo(folder);
@@ -238,6 +238,7 @@ foreach (AssemblyRule rule in blueprint.Assemblies) {
         || Directory.GetFiles(folder, "astro.config.*").Length > 0;
     if (repo && worker != null && siteProject) return "Websites";
     if (worker != null) return "Web apps";
+    if (Projects.AndroidProject(folder) != null || Projects.DotNetProject(folder) != null) return "Apps";
     if (!repo && Projects.Games(folder).Count > 0) return "Games";
     if (repo || Projects.HasDevScriptIn(folder)) return "Other";
     return null;
